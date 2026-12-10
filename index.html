@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hémato-génétique, référence rapide</title>
+<meta name="claude:search" content="Référence rapide de génétique des hémopathies malignes, en français : pour chaque entité (LAM, SMD, NMP, LMC, LAL, LLC, lymphomes, myélome), le caryotype, les sondes FISH, les transcrits RT-PCR, les gènes NGS, le suivi MRD, les classifications FAB, OMS 2022 et ICC 2022, le risque ELN et les traitements ciblés. Recherche instantanée, bilans types, tableau FAB, diagnostics différentiels non malins et sondes FISH utiles. Fiche de paillasse de cytogénétique et biologie moléculaire.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a clinical bench reference, dense and calm, read in seconds at the microscope or the phone
+   IDEA a FISH result sheet: DAPI-blue band, red/green signal colours mark what the lab can run in-house vs send out
+   PICTURE the working thing itself: search + entity list + a request card that reads like a lab requisition
+   COLOUR white ground, ink, DAPI blue dominant band, FISH green (in-house kit), FISH red accent (send out / adverse)
+   TYPE IBM Plex Sans for text, IBM Plex Mono only for ISCN karyotype formulas
+   LAYOUT laptop: list 320px left, requisition card right; phone: search, chips, list, then card */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1218);--ink:light-dark(#121417,#e8eaf0);--mute:light-dark(#5a606b,#9aa1ad);--line:light-dark(#e1e4ea,#262c37);--panel:light-dark(#f5f6f9,#161a22);--dapi:light-dark(#2340c8,#1b2a78);--dapiInk:#fff;--blue:light-dark(#2340c8,#8ea2ff);--green:light-dark(#0f7d4c,#4fd193);--greenBg:light-dark(#e3f5ec,#123324);--red:light-dark(#c5162f,#ff7488);--redBg:light-dark(#fde8eb,#3a141b);--amber:light-dark(#8a5a00,#f2c063);--amberBg:light-dark(#fff3d6,#352707);--blueBg:light-dark(#e8ecfd,#1a2148)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+.top{background:var(--dapi);color:var(--dapiInk);padding:22px max(4vw,16px) 0}
+.top h1{margin:0;font-size:clamp(26px,3.4vw,40px);line-height:1.05;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
+.top p{margin:6px 0 14px;opacity:.88;max-width:70ch;font-size:15px}
+.sig{display:inline-flex;gap:5px;vertical-align:middle;margin-left:10px}
+.sig i{width:12px;height:12px;border-radius:50%;display:block}
+.srow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#q{flex:1 1 320px;font:inherit;font-size:17px;padding:12px 14px;border-radius:10px;border:2px solid transparent;background:#fff;color:#121417;min-height:48px}
+.thm{font:inherit;font-size:15px;font-weight:600;min-height:48px;padding:0 16px;border-radius:10px;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;cursor:pointer;white-space:nowrap}
+.thm:hover{background:rgba(255,255,255,.12)}
+#q:focus{outline:none;border-color:#7ee2ad}
+.tabs{display:flex;gap:2px;margin-top:16px;overflow-x:auto}
+.tabs a{flex:none;color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px 10px 0 0;font-weight:500;font-size:15px;opacity:.85}
+.tabs a.on{background:var(--bg);color:var(--ink);opacity:1}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:12px max(4vw,16px);border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.b{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:5px;white-space:nowrap;vertical-align:1px}
+.bA,.bJ,.bB{background:var(--greenBg);color:var(--green)}
+.bF{background:var(--blueBg);color:var(--blue)}
+.bK{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.bX{background:var(--redBg);color:var(--red)}
+.bC{background:var(--amberBg);color:var(--amber)}
+main{padding:18px max(4vw,16px) 40px;max-width:1400px;margin:0 auto}
+.wrap{display:grid;grid-template-columns:320px minmax(0,1fr);gap:24px;align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chips button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{border:1px solid var(--line);border-radius:12px;overflow:hidden;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto}
+.list h3{margin:0;padding:8px 12px;font-size:13px;color:var(--mute);background:var(--panel);font-weight:600;border-top:1px solid var(--line)}
+.list h3:first-child{border-top:0}
+.list a{display:flex;gap:8px;align-items:center;padding:9px 12px;text-decoration:none;color:var(--ink);border-top:1px solid var(--line);font-size:14px;line-height:1.3}
+.list a:hover{background:var(--panel)}
+.list a.on{background:var(--blueBg);box-shadow:inset 3px 0 0 var(--blue)}
+.xl{border:1px solid var(--line);font-size:14px}
+.xl thead th{position:sticky;top:0;background:var(--ink);color:var(--bg);border:0;font-size:13px;padding:9px 10px}
+.xl .band-h th{background:var(--dapi);color:#fff;font-size:14px;font-weight:600;padding:7px 10px;border:0}
+.xl tr.r{cursor:pointer}
+.xl tr.r:nth-of-type(even) td{background:color-mix(in srgb,var(--panel) 70%,transparent)}
+.xl tr.r:hover td{background:var(--blueBg)}
+.xl tr.r td{padding:8px 10px;vertical-align:middle;line-height:1.35}
+.xl tr.r td:first-child{font-weight:600;min-width:15em}
+.xl tr.o td{background:var(--blueBg)}
+.chev{display:inline-block;width:1em;color:var(--blue);transition:transform .15s}
+.o .chev{transform:rotate(90deg)}
+.xl td.pr{font-weight:600;font-size:13px;white-space:nowrap;border-radius:0}
+.nw{white-space:nowrap}
+.t{display:inline-block;font-size:12px;font-weight:600;padding:1px 6px;margin:1px 3px 1px 0;border-radius:4px;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
+.xl tr.det>td{background:var(--bg);padding:14px 14px 18px;border-bottom:2px solid var(--blue)}
+.det-in{max-width:1100px}
+.det-in .box li{font-size:14px}
+.xl tr.r td.pr.p-fav{background:var(--greenBg)}.xl tr.r td.pr.p-int{background:var(--amberBg)}.xl tr.r td.pr.p-adv{background:var(--redBg)}.xl tr.r td.pr.p-var{background:var(--panel)}
+.xl tr.det>td{font-weight:400}.xl td.ex{min-width:11em}.det-in .two{align-items:start}
+.hint{margin-left:auto;font-size:13px;color:var(--mute);align-self:center}
+.dot{flex:none;width:9px;height:9px;border-radius:50%}
+.fav{background:var(--green)}.int{background:#d99a00}.adv{background:var(--red)}.var{background:var(--mute)}
+.empty{padding:16px;color:var(--mute);font-size:14px}
+.card h2{margin:0 0 6px;font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.pill{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px}
+.p-fav{background:var(--greenBg);color:var(--green)}.p-int{background:var(--amberBg);color:var(--amber)}.p-adv{background:var(--redBg);color:var(--red)}.p-var{background:var(--panel);color:var(--mute)}
+.btn{font:inherit;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.btn:hover{border-color:var(--blue)}
+.cls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.cls div{padding:10px 12px;border-left:1px solid var(--line);font-size:14px}
+.cls div:first-child{border-left:0}
+.cls b,.box h4{display:block;font-size:13px;color:var(--mute);font-weight:600;margin:0 0 3px}
+.risk{background:var(--panel);border-radius:12px;padding:10px 14px;font-size:15px;margin-bottom:16px}
+.req{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.box ul{margin:0;padding:0;list-style:none}
+.box li{padding:5px 0;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.45}
+.box li:first-child{border-top:0}
+.box li .b{margin-right:6px}
+.iscn{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13.5px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.note{border-left:4px solid var(--red);background:var(--redBg);padding:10px 14px;border-radius:0 12px 12px 0;font-size:15px;margin-top:12px}
+.mrd{border-left:4px solid var(--blue);background:var(--blueBg);padding:10px 14px;border-radius:0 12px 12px 0;font-size:15px}
+.sec h2{font-size:clamp(24px,2.6vw,32px);margin:4px 0 6px;letter-spacing:-.02em;line-height:1.1}
+.sec>p{color:var(--mute);max-width:75ch;margin:0 0 16px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}
+td:first-child{font-weight:600}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.grid3 .box h3{margin:0 0 4px;font-size:17px}
+.grid3 .box p{margin:0 0 8px;color:var(--mute);font-size:14px}
+.probes{font-size:14.5px;line-height:1.9}
+footer{border-top:1px solid var(--line);padding:16px max(4vw,16px);font-size:13px;color:var(--mute)}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.list{position:static;max-height:46vh}}
+@media(max-width:640px){.xl tr.r{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 12px;padding:10px 8px}.xl tr.r td{padding:2px 0!important}.xl tr.r td:first-child{min-width:0;grid-column:1/-1;font-size:15px}.xl tr.r td:first-child::before,.xl tr.r td.pr::before{display:none}.xl tr.r td.ex,.xl tr.r td:last-child{grid-column:1/-1}.xl tr.r td.pr{justify-self:start;padding:2px 8px!important;border-radius:4px}.xl .band-h,.xl .band-h th{display:block}.xl tr.det>td{display:block}.hint{display:none}.cls,.req,.two{grid-template-columns:minmax(0,1fr)}.cls div{border-left:0;border-top:1px solid var(--line)}.cls div:first-child{border-top:0}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);font-weight:600}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>Hémato-génétique, référence rapide<span class="sig" aria-hidden="true"><i style="background:#ff4d5e"></i><i style="background:#3ee08f"></i><i style="background:#ffd64d"></i></span></h1>
+<p>Anomalie, examens à demander et traitement ciblé, par hémopathie. OMS 2022 · ICC 2022 · ELN 2022-2025 · IMWG 2025.</p>
+<div class="srow"><input id="q" type="search" placeholder="Rechercher : LAM3, t(15;17), PML, NPM1, Ph, CALR, 4q12, myélome…" autocomplete="off" aria-label="Rechercher une hémopathie, une anomalie ou un gène"><button type="button" id="theme" class="thm" aria-label="Basculer mode sombre / clair">☾ Sombre</button></div>
+<nav class="tabs" id="tabs">
+<a href="#entites" data-v="entites">Entités</a><a href="#bilans" data-v="bilans">Bilans types</a><a href="#fab" data-v="fab">FAB ↔ OMS</a><a href="#non-malin" data-v="non-malin">Non malin</a><a href="#sources" data-v="sources">Sources</a>
+</nav>
+</header>
+<main id="main"></main>
+<footer>Outil pédagogique de cytogénétique et biologie moléculaire. Contenu vérifié le 10 décembre 2026 contre les sources de l'onglet Sources ; les autorisations de traitement citées sont celles de la FDA sauf mention, à vérifier localement. Atlas of Genetics and Cytogenetics in Oncology and Haematology : liens externes, contenu non reproduit.</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+// Codes: K caryotype · F FISH · A/J/B/X biologie moléculaire · C autre (CMF, biochimie)
+const AT = "https://atlasgeneticsoncology.org/haematological/";
+const E = [
+// ================= LAM =================
+{id:"lam3",cat:"LAM",name:"LAM3 · Leucémie aiguë promyélocytaire (LAP)",alias:"apl m3 m3v lap pml rara t(15;17) atra ato civd promyelocytaire",
+fab:"M3 / M3v (variante hypogranulaire)",
+who:"LAP avec fusion PML::RARA (pas de seuil de blastes)",
+icc:"LAP avec t(15;17)(q24.1;q21.2)/PML::RARA (≥10 % blastes/promyélocytes anormaux) · « LAP avec autres réarrangements RARA » à part",
+risk:"fav",riskTxt:"Risque Sanz (ELN-LAP 2019) : faible si GB ≤10 G/L, haut risque si GB >10 G/L. Excellent pronostic sous ATRA + ATO.",
+kary:["K|t(15;17)(q24.1;q21.2) ; anomalies additionnelles fréquentes (+8, ider(17q))","K|Formes cryptiques / insertions possibles : caryotype normal n'exclut pas la LAP"],
+fish:["F|PML/RARA double fusion (URGENT, résultat en quelques heures)","F|RARA break-apart si PML/RARA négatif (variants : ZBTB16, NPM1, STAT5B…)"],
+pcr:["A|RT-PCR PML::RARA : confirme la fusion au diagnostic","X|RT-qPCR quantitative PML::RARA avec isoforme : bcr1 (intron 6), bcr2 (exon 6), bcr3 (intron 3) — indispensable pour la MRD"],
+ngs:["A|FLT3-ITD / D835 (fréquent ~30-40 %, surtout M3v ; pas d'impact sur le choix ATRA/ATO)","X|Panel NGS myéloïde non urgent"],
+mrd:"RT-qPCR PML::RARA (moelle) en fin de consolidation : la négativité moléculaire est l'objectif. Haut risque : surveillance tous les 3 mois pendant ~2 ans (ELN-LAP 2019). Positivité confirmée = rechute moléculaire → traitement préemptif.",
+tx:["ATRA à démarrer dès la suspicion, sans attendre la génétique (urgence CIVD)","Risque faible/intermédiaire : ATRA + trioxyde d'arsenic (ATO) sans chimiothérapie","Haut risque : ATRA + ATO + idarubicine (ou ATRA + chimiothérapie)","Variants : ZBTB16::RARA t(11;17) et STAT5B::RARA résistants à l'ATRA/ATO → traiter comme LAM"],
+notes:"Le cas « l'hématologue arrive avec une LAM3 » : 1) FISH PML/RARA en urgence ; 2) RT-PCR PML::RARA pour confirmer ET identifier l'isoforme (en quantitatif pour suivre la MRD) ; 3) caryotype ; 4) FLT3. OMS 2022 classe les variants RARA hors entité LAP (« autres altérations définies »).",
+atlas:AT+"1035/t(15;17)(q24;q21)-pml-rara"},
+
+{id:"lam-t821",cat:"LAM",name:"LAM avec t(8;21) · RUNX1::RUNX1T1 (CBF)",alias:"cbf aml1 eto runx1 runx1t1 t(8;21) m2 core binding factor",
+fab:"M2 le plus souvent",
+who:"LAM avec fusion RUNX1::RUNX1T1 (pas de seuil de blastes)",
+icc:"LAM avec t(8;21)(q22;q22.1)/RUNX1::RUNX1T1 (≥10 % blastes)",
+risk:"fav",riskTxt:"ELN 2022 favorable. Les mutations KIT (20-30 %) ou FLT3 ne modifient plus le risque ELN 2022.",
+kary:["K|t(8;21)(q22;q22.1) ; souvent perte d'un gonosome (-Y / -X) et del(9q)"],
+fish:["F|RUNX1T1/RUNX1 double fusion (si caryotype en échec ou variant complexe)"],
+pcr:["A|RT-PCR RUNX1::RUNX1T1 au diagnostic","X|RT-qPCR quantitative RUNX1::RUNX1T1 pour la MRD"],
+ngs:["A|Mutations KIT (exon 17 dont D816, exon 8) : PCR ciblée ou NGS","A|FLT3-ITD / D835","X|Panel NGS myéloïde"],
+mrd:"RT-qPCR RUNX1::RUNX1T1 (moelle) après 2 cycles et en fin de traitement, puis tous les 3 mois ~2 ans. Une hausse ≥1 log10 entre deux prélèvements positifs = progression moléculaire (ELN-DAVID 2025).",
+tx:["Induction 7+3 + gemtuzumab ozogamicine (anti-CD33) dans les LAM CBF","Consolidation par cytarabine haute dose","Pas d'allogreffe en RC1 si réponse MRD satisfaisante","KIT D816V : association possible à une mastocytose systémique (SM-AHN)"],
+notes:"Entité « CBF » avec inv(16). Bon répondeur à la chimiothérapie. Rechercher une mastocytose associée (KIT D816V, tryptase).",
+atlas:AT+"1019/t(8;21)(q22;q22)-runx1-runx1t1"},
+
+{id:"lam-inv16",cat:"LAM",name:"LAM avec inv(16) / t(16;16) · CBFB::MYH11 (CBF)",alias:"cbf cbfb myh11 inv(16) t(16;16) m4eo eosinophiles",
+fab:"M4Eo",
+who:"LAM avec fusion CBFB::MYH11 (pas de seuil de blastes)",
+icc:"LAM avec inv(16)(p13.1q22) ou t(16;16)(p13.1;q22)/CBFB::MYH11 (≥10 % blastes)",
+risk:"fav",riskTxt:"ELN 2022 favorable, quel que soit le statut KIT.",
+kary:["K|inv(16)(p13.1q22) : SUBTILE, facile à manquer sur des métaphases de mauvaise qualité","K|+22 et +8 fréquents en anomalies additionnelles"],
+fish:["F|CBFB break-apart (16q22) : à faire systématiquement si suspicion clinique ou caryotype normal/échec"],
+pcr:["A|RT-PCR CBFB::MYH11 au diagnostic","X|RT-qPCR quantitative CBFB::MYH11 (type A ~85 %, D, E…) pour la MRD"],
+ngs:["A|KIT D816V, FLT3-ITD/D835","X|NGS (KIT exon 8/17, NRAS…)"],
+mrd:"Comme t(8;21) : RT-qPCR quantitative après 2 cycles, en fin de traitement puis tous les 3 mois. Hausse ≥1 log10 = progression moléculaire.",
+tx:["7+3 + gemtuzumab ozogamicine","Cytarabine haute dose en consolidation"],
+notes:"Piège cytogénétique classique : l'inv(16) peut être cryptique → RT-PCR ou FISH CBFB indispensables.",
+atlas:"q:inv(16)(p13q22) CBFB MYH11"},
+
+{id:"lam-npm1",cat:"LAM",name:"LAM avec mutation NPM1",alias:"npm1 caryotype normal nucleophosmine menin revumenib ziftomenib type a",
+fab:"Souvent M4/M5 ou M1/M2",
+who:"LAM avec mutation NPM1 (pas de seuil de blastes)",
+icc:"LAM avec NPM1 muté (≥10 % blastes)",
+risk:"fav",riskTxt:"ELN 2022 : favorable sans FLT3-ITD ; intermédiaire avec FLT3-ITD ; défavorable si cytogénétique défavorable associée. ELN 2024 (traitement non intensif) : favorable si sans FLT3-ITD, KRAS, NRAS ni TP53.",
+kary:["K|Caryotype normal dans ~85 % (anomalies associées possibles : +8, +4)"],
+fish:["F|Pas de sonde utile au diagnostic de NPM1"],
+pcr:["A|NPM1 par PCR ciblée : beaucoup de kits ne détectent que les types A et B (~85-90 % des NPM1 mutés)","X|Autres types (D, etc.) → NGS ou analyse de fragments","X|RT-qPCR quantitative NPM1 type-spécifique pour la MRD"],
+ngs:["A|FLT3-ITD / D835 (co-mutation ~40 %) : résultat en 3-5 jours","X|NGS : DNMT3A, IDH1/2, TET2, cohésines, RAS"],
+mrd:"RT-qPCR NPM1 : sang après 2 cycles (positivité = pronostic péjoratif), moelle en fin de traitement, puis tous les 3 mois ~2 ans. Cible MRD de référence en LAM.",
+tx:["Chimiothérapie intensive ± midostaurine ou quizartinib si FLT3-ITD","Sujet non éligible : azacitidine + vénétoclax (très efficace dans NPM1)","Rechute/réfractaire : inhibiteurs de ménine revumenib (FDA 10/2025, dès 1 an) et ziftomenib (FDA 11/2025)"],
+notes:"Mutation la plus fréquente des LAM de l'adulte (~30 %). Un test limité aux types A/B n'exclut pas un NPM1 de type rare.",
+atlas:"q:NPM1 acute myeloid leukemia"},
+
+{id:"lam-cebpa",cat:"LAM",name:"LAM avec mutation CEBPA (bZIP in-frame)",alias:"cebpa bzip biallelique germinal",
+fab:"M1 / M2",
+who:"LAM avec mutation CEBPA : biallélique ou mutation bZIP unique (≥20 % blastes)",
+icc:"LAM avec mutation in-frame du domaine bZIP de CEBPA, mono- ou biallélique (≥10 % blastes)",
+risk:"fav",riskTxt:"ELN 2022 favorable si mutation in-frame bZIP (le caractère biallélique n'est plus requis).",
+kary:["K|Caryotype normal le plus souvent"],
+fish:["F|—"],
+pcr:["X|Pas de PCR ciblée usuelle"],
+ngs:["X|Séquençage CEBPA (gène GC-riche, couverture NGS parfois difficile : valider la technique)","X|Rechercher une origine germinale (mutation N-terminale) : ~5-10 % des cas → ADN constitutionnel (fibroblastes, phanères)"],
+mrd:"Pas de cible qPCR standard ; MRD par cytométrie ± NGS.",
+tx:["Chimiothérapie intensive ; allogreffe non systématique en RC1","Si germinal : conseil génétique, dépistage des donneurs apparentés"],
+notes:"Une forme germinale CEBPA change le choix du donneur familial.",
+atlas:"q:CEBPA acute myeloid leukemia"},
+
+{id:"lam-flt3",cat:"LAM",name:"FLT3-ITD / FLT3-TKD (marqueur transversal LAM)",alias:"flt3 itd tkd d835 midostaurine quizartinib gilteritinib",
+fab:"Toutes",
+who:"Pas une entité : marqueur à rechercher dans toute LAM",
+icc:"Idem",
+risk:"int",riskTxt:"ELN 2022 : FLT3-ITD = intermédiaire (quel que soit le ratio allélique ou NPM1), sauf anomalie défavorable associée. ELN 2024 non intensif : FLT3-ITD = intermédiaire.",
+kary:["K|Caryotype souvent normal ; fréquent avec t(6;9), t(15;17), NPM1"],
+fish:["F|—"],
+pcr:["A|FLT3-ITD (PCR / analyse de fragments) et FLT3-TKD D835 (PCR)","X|Ratio allélique / taille de l'ITD (analyse de fragments) si demandé par le protocole"],
+ngs:["X|NGS (autres TKD : I836, N676K…)"],
+mrd:"ELN-DAVID 2025 : NGS-MRD ultra-sensible de FLT3-ITD recommandée après chimiothérapie intensive et avant allogreffe.",
+tx:["Résultat en 3-5 jours (ELN 2022) pour ajouter un inhibiteur dès l'induction","Midostaurine (ITD et TKD) + chimiothérapie","Quizartinib (ITD seulement) + chimiothérapie puis entretien","Gilteritinib en rechute/réfractaire (ITD et TKD)"],
+notes:"Mutation instable : refaire FLT3 à la rechute (gain ou perte possible).",
+atlas:"q:FLT3 acute myeloid leukemia"},
+
+{id:"lam-idh",cat:"LAM",name:"Mutations IDH1 / IDH2 (marqueur ciblable)",alias:"idh1 idh2 r132 r140 r172 ivosidenib enasidenib olutasidenib",
+fab:"Toutes",
+who:"Pas une entité",icc:"Pas une entité",
+risk:"var",riskTxt:"ELN 2022 : pas de valeur pronostique propre. ELN 2024 non intensif : IDH1/IDH2 favorables (IDH1 surtout sous azacitidine + ivosidenib).",
+kary:["K|Souvent normal"],fish:["F|—"],
+pcr:["X|PCR ciblée possible"],
+ngs:["X|IDH1 R132, IDH2 R140 / R172 (NGS ou PCR ciblée)"],
+mrd:"Pas de MRD standardisée ; suivi possible des VAF par NGS.",
+tx:["IDH1 : ivosidenib (± azacitidine en 1re ligne non intensive), olutasidenib (R/R)","IDH2 : enasidenib (R/R)","Également ivosidenib dans les SMD IDH1 R/R"],
+notes:"Toujours rechercher au diagnostic : traitement ciblé oral disponible.",
+atlas:"q:IDH1 IDH2 acute myeloid leukemia"},
+
+{id:"lam-kmt2a",cat:"LAM",name:"LAM avec réarrangement KMT2A (11q23.3)",alias:"mll kmt2a 11q23 t(9;11) mllt3 af9 t(6;11) t(10;11) t(11;19) menin revumenib m5",
+fab:"M5 (M4) le plus souvent",
+who:"LAM avec réarrangement KMT2A (pas de seuil de blastes)",
+icc:"LAM avec t(9;11)(p21.3;q23.3)/MLLT3::KMT2A · LAM avec autres réarrangements KMT2A (≥10 % blastes)",
+risk:"adv",riskTxt:"ELN 2022 : t(9;11) = intermédiaire ; tous les autres réarrangements KMT2A = défavorables.",
+kary:["K|t(9;11)(p21.3;q23.3), t(6;11)(q27;q23.3) AFDN, t(10;11) MLLT10, t(11;19)(q23.3;p13.1) ELL / (p13.3) MLLT1…","K|Réarrangements cryptiques fréquents (insertions, t(10;11))"],
+fish:["F|KMT2A break-apart : systématique (cryptiques, partenaires multiples)"],
+pcr:["X|RT-PCR partenaire-spécifique (MLLT3, AFF1…) ou panel de fusions ARN"],
+ngs:["X|NGS ; RNA-seq / panel de fusions pour identifier le partenaire","X|KMT2A-PTD : n'est PAS un réarrangement (FISH négative) → NGS/MLPA"],
+mrd:"RT-qPCR spécifique du transcrit si identifié ; sinon cytométrie.",
+tx:["Chimiothérapie intensive ; allogreffe en RC1 (sauf t(9;11) selon risque)","Inhibiteur de ménine : revumenib (FDA 11/2024, leucémies aiguës KMT2A-r R/R, dès 1 an)"],
+notes:"Les LAM post-inhibiteurs de topoisomérase II sont souvent KMT2A-r.",
+atlas:AT+"1001/t(9;11)(p21;q23)"},
+
+{id:"lam-t69",cat:"LAM",name:"LAM avec t(6;9) · DEK::NUP214",alias:"dek nup214 t(6;9) basophilie",
+fab:"M2 / M4",who:"LAM avec fusion DEK::NUP214 (pas de seuil)",icc:"LAM avec t(6;9)(p22.3;q34.1)/DEK::NUP214 (≥10 %)",
+risk:"adv",riskTxt:"ELN 2022 défavorable.",
+kary:["K|t(6;9)(p22.3;q34.1)"],fish:["F|NUP214 break-apart ou DEK/NUP214 (si disponible)"],
+pcr:["X|RT-PCR DEK::NUP214"],ngs:["A|FLT3-ITD fréquent (~70 %)"],
+mrd:"RT-qPCR DEK::NUP214 possible (laboratoires de référence).",
+tx:["Chimiothérapie intensive + inhibiteur FLT3 si ITD","Allogreffe en RC1"],notes:"Rare (~1 %), sujet jeune.",atlas:"q:t(6;9)(p23;q34) DEK NUP214"},
+
+{id:"lam-mecom",cat:"LAM",name:"LAM avec inv(3) / t(3;3) · GATA2;MECOM",alias:"mecom evi1 inv(3) t(3;3) 3q26 gata2 thrombocytose",
+fab:"M1, M4, M7",who:"LAM avec réarrangement MECOM (pas de seuil)",icc:"LAM avec inv(3)(q21.3q26.2) ou t(3;3)/GATA2; MECOM(EVI1) · autres réarrangements MECOM (≥10 %)",
+risk:"adv",riskTxt:"ELN 2022 défavorable (très péjoratif).",
+kary:["K|inv(3)(q21.3q26.2) ou t(3;3)(q21.3;q26.2) ; -7 associée dans ~50 %","K|Autres 3q26 : t(3;21)(q26.2;q22.1) RUNX1::MECOM, t(2;3)…"],
+fish:["F|MECOM (3q26) break-apart"],
+pcr:["X|Pas de transcrit de fusion pour inv(3) (repositionnement d'un enhancer GATA2 → surexpression MECOM) : RT-PCR inutile ; qPCR d'expression EVI1 en recherche"],
+ngs:["X|NGS (RAS, SF3B1, GATA2 fréquents)"],mrd:"Cytométrie (pas de cible qPCR).",
+tx:["Chimiothérapie intensive puis allogreffe ; essais thérapeutiques"],
+notes:"Plaquettes normales ou élevées malgré la LAM.",atlas:"q:inv(3)(q21q26) MECOM"},
+
+{id:"lam-bcrabl",cat:"LAM",name:"LAM avec BCR::ABL1",alias:"lam ph+ bcr abl t(9;22) aml",
+fab:"M1 / M2",who:"LAM avec fusion BCR::ABL1 (≥20 % blastes requis)",icc:"LAM avec t(9;22)(q34.1;q11.2)/BCR::ABL1 (≥20 %)",
+risk:"adv",riskTxt:"ELN 2022 défavorable.",
+kary:["K|t(9;22)(q34.1;q11.2)"],fish:["F|BCR/ABL1 double fusion"],
+pcr:["B|RT-PCR BCR::ABL1 (p210 major, p190 minor, p230 micro)","X|RT-qPCR quantitative pour la MRD"],
+ngs:["X|NGS ; une perte IKZF1/CDKN2A/IGH-TR suggère plutôt une LMC en phase blastique (cf. OMS)"],
+mrd:"RT-qPCR BCR::ABL1 quantitative.",
+tx:["Chimiothérapie + ITK, allogreffe"],
+notes:"Diagnostic différentiel clé : LMC en phase blastique (antécédent, splénomégalie, basophilie, clone Ph+ dans les autres lignées).",
+atlas:AT+"1023/t(9;22)(q34;q11)-bcr-abl1-in-aml"},
+
+{id:"lam-rare",cat:"LAM",name:"LAM rares : NUP98-r, t(8;16), t(1;22), CBFA2T3::GLIS2…",alias:"nup98 nsd1 t(5;11) kdm5a kat6a crebbp t(8;16) rbm15 mrtfa mkl1 t(1;22) glis2 m7 megacaryoblastique pediatrique fus erg t(16;21)",
+fab:"M7 (t(1;22), CBFA2T3::GLIS2, NUP98::KDM5A), M5 (t(8;16))",
+who:"LAM avec réarrangement NUP98 · LAM avec fusion RBM15::MRTFA · autres altérations génétiques définies (KAT6A::CREBBP, CBFA2T3::GLIS2, FUS::ERG…)",
+icc:"LAM avec autres translocations récurrentes rares (liste ICC)",
+risk:"adv",riskTxt:"ELN 2022 : t(8;16) KAT6A::CREBBP défavorable. NUP98::NSD1 et CBFA2T3::GLIS2 de très mauvais pronostic (pédiatrie).",
+kary:["K|t(5;11)(q35.2;p15.4) NUP98::NSD1 : CRYPTIQUE","K|t(1;22)(p13.3;q13.1) RBM15::MRTFA (nourrisson, M7 non Down)","K|t(8;16)(p11.2;p13.3) KAT6A::CREBBP","K|inv(16)(p13.3q24.3) CBFA2T3::GLIS2 : CRYPTIQUE","K|t(16;21)(p11.2;q22.2) FUS::ERG"],
+fish:["F|NUP98 break-apart (11p15)","F|Sondes spécifiques selon contexte"],
+pcr:["X|RT-PCR spécifiques / panel de fusions ARN"],
+ngs:["X|RNA-seq ou panel de fusions ; FLT3-ITD fréquent avec NUP98::NSD1"],
+mrd:"RT-qPCR du transcrit si disponible.",
+tx:["Chimiothérapie intensive, allogreffe","NUP98-r : inhibiteurs de ménine en essais"],
+notes:"Pédiatrie surtout : penser au panel de fusions si caryotype normal et forme agressive.",atlas:"q:NUP98 NSD1 t(5;11)"},
+
+{id:"lam-mr",cat:"LAM",name:"LAM liée à la myélodysplasie (AML-MR)",alias:"aml-mr myelodysplasie caryotype complexe monosomal 5q 7q asxl1 srsf2 sf3b1 u2af1 zrsr2 bcor ezh2 stag2 runx1 secondaire",
+fab:"Toutes (anciennement « LAM avec dysplasie multilignée »)",
+who:"LAM-MR (≥20 %) : définie par cytogénétique MR et/ou mutation d'un gène MR : ASXL1, BCOR, EZH2, SF3B1, SRSF2, STAG2, U2AF1, ZRSR2",
+icc:"LAM avec mutations de gènes MR (mêmes gènes + RUNX1) · LAM avec anomalies cytogénétiques MR ; SMD/LAM si 10-19 % blastes",
+risk:"adv",riskTxt:"ELN 2022 : mutations ASXL1, BCOR, EZH2, RUNX1, SF3B1, SRSF2, STAG2, U2AF1, ZRSR2 = défavorable ; caryotype complexe (≥3 anomalies non liées), monosomal, -5/del(5q), -7, -17/abn(17p) = défavorable.",
+kary:["K|OMS 2022 : complexe (≥3), del(5q)/perte 5q, -7/del(7q), del(11q), del(12p)/perte 12p, -13/del(13q), del(17p)/perte 17p, i(17q), idic(X)(q13)","K|ICC 2022 ajoute +8 et del(20q) (non retenus par l'OMS)","K|Hyperdiploïdie avec ≥3 trisomies sans anomalie de structure : non considérée comme complexe (ELN 2022)"],
+fish:["F|Panel SMD si caryotype en échec : 5q31/5q33, 7q31/CEP7, CEP8, 20q12, TP53/CEP17"],
+pcr:["X|Non applicable"],ngs:["X|Panel NGS myéloïde complet (ELN 2022)"],
+mrd:"Cytométrie ; NGS en recherche.",
+tx:["Si LAM post-SMD/thérapie-induite (« t-LAM ») : CPX-351 (daunorubicine-cytarabine liposomal)","Sujet non éligible : azacitidine + vénétoclax","Allogreffe en RC1"],
+notes:"L'OMS 2022 garde « post-cytotoxique » comme qualificatif ; l'ICC aussi (« therapy-related »).",atlas:"q:acute myeloid leukemia myelodysplasia-related"},
+
+{id:"lam-tp53",cat:"LAM",name:"LAM / SMD-LAM avec mutation TP53",alias:"tp53 17p complexe multi-hit",
+fab:"M6 (leucémie érythroïde pure) très souvent TP53",
+who:"Pas d'entité LAM-TP53 (classée AML-MR si complexe) ; « leucémie érythroïde aiguë » souvent TP53 biallélique",
+icc:"LAM avec TP53 muté (≥20 %, VAF ≥10 %) · SMD/LAM avec TP53 muté (10-19 %)",
+risk:"adv",riskTxt:"ELN 2022 et ELN 2024 : défavorable (VAF ≥10 %). Pronostic très sombre.",
+kary:["K|Caryotype complexe / monosomal dans la majorité ; -17/del(17p), -5/5q-, -7"],
+fish:["F|TP53 (17p13)/CEP17 pour la perte allélique"],pcr:["X|—"],
+ngs:["X|Séquençage TP53 avec VAF ; détecter le « multi-hit » (2 mutations ou mutation + perte/LOH)"],
+mrd:"Cytométrie, NGS.",tx:["Résultats décevants (chimiothérapie, HMA ± vénétoclax) ; essais thérapeutiques","Allogreffe discutée"],
+notes:"La VAF et l'allélisme comptent : demander la VAF dans le compte rendu NGS.",atlas:"q:TP53 acute myeloid leukemia"},
+
+{id:"lam-down",cat:"LAM",name:"Proliférations myéloïdes du syndrome de Down (TAM / ML-DS)",alias:"down trisomie 21 gata1 tam myeloid leukemia down syndrome m7",
+fab:"M7",who:"Proliférations myéloïdes associées au syndrome de Down",icc:"Idem (TAM, ML-DS)",
+risk:"fav",riskTxt:"ML-DS : bon pronostic avec protocoles allégés. TAM néonatale souvent spontanément régressive.",
+kary:["K|+21 constitutionnelle (ou mosaïque) ; anomalies acquises (+8…)"],fish:["F|Chromosome 21 si mosaïque suspectée"],pcr:["X|—"],
+ngs:["X|Mutation GATA1 (exon 2-3, GATA1s) : quasi constante"],mrd:"Cytométrie.",
+tx:["TAM : surveillance (cytarabine faible dose si symptomatique)","ML-DS : chimiothérapie de réduction d'intensité"],
+notes:"Rechercher une mosaïque trisomie 21 chez un nouveau-né non syndromique avec TAM.",atlas:"q:Down syndrome GATA1 transient abnormal myelopoiesis"},
+
+{id:"germline",cat:"LAM",name:"Prédisposition germinale aux hémopathies myéloïdes",alias:"germinal ddx41 runx1 fpd gata2 ankrd26 etv6 cebpa tp53 li fraumeni constitutionnel",
+fab:"—",who:"Néoplasies myéloïdes associées à une prédisposition germinale",icc:"Idem (qualificatif « with germline predisposition »)",
+risk:"var",riskTxt:"DDX41 : évolution souvent indolente, bonne réponse (ELN 2024 favorable).",
+kary:["K|Souvent normal (GATA2 : -7 / +8 fréquentes)"],fish:["F|—"],pcr:["X|—"],
+ngs:["X|DDX41, RUNX1, CEBPA, GATA2, ANKRD26, ETV6, TP53… VAF ~50 % = alerte","X|Confirmation sur ADN constitutionnel (fibroblastes cutanés ou follicules pileux ; PAS le sang)"],
+mrd:"—",tx:["Choix du donneur familial (dépister le donneur)","Conseil génétique"],
+notes:"Signaler toute variation à VAF ~50 % ou ~100 % dans un gène de prédisposition.",atlas:"q:germline predisposition myeloid neoplasm"},
+
+{id:"bpdcn",cat:"LAM",name:"Néoplasie à cellules dendritiques plasmocytoïdes blastiques (BPDCN)",alias:"bpdcn cd123 tagraxofusp pivekimab",
+fab:"—",who:"BPDCN (néoplasies histiocytaires/dendritiques)",icc:"BPDCN",risk:"adv",riskTxt:"Agressive.",
+kary:["K|Caryotype complexe fréquent ; pertes 5q, 12p, 13q, 9p (CDKN2A)"],fish:["F|MYB (6q23) break-apart, CDKN2A"],pcr:["X|—"],
+ngs:["X|TET2, ASXL1, NRAS, ZRSR2"],mrd:"Cytométrie.",
+tx:["Tagraxofusp (anti-CD123)","Pivekimab sunirine (ADC anti-CD123, FDA 05/2026)","Allogreffe"],notes:"Diagnostic immunophénotypique (CD123, CD4, CD56, TCF4).",atlas:"q:blastic plasmacytoid dendritic cell neoplasm"},
+
+// ================= SMD =================
+{id:"smd-5q",cat:"SMD",name:"SMD avec délétion 5q isolée",alias:"5q- del(5q) lenalidomide rps14 syndrome 5q",
+fab:"AR (anémie réfractaire)",who:"SMD avec faible taux de blastes et délétion 5q isolée (SMD-5q) : del(5q) seule ou + 1 anomalie autre que -7/del(7q)",icc:"SMD avec del(5q)",
+risk:"fav",riskTxt:"IPSS-R cytogénétique « bon ». Une mutation TP53 associée aggrave le pronostic et la réponse au lénalidomide.",
+kary:["K|del(5q) (bande 5q31-q33 commune) isolée ou + 1 anomalie (sauf -7/7q-)"],
+fish:["F|5q31 (EGR1) / 5q33 (CSF1R) si caryotype en échec"],pcr:["X|—"],
+ngs:["X|TP53 (indispensable avant lénalidomide), panel myéloïde"],mrd:"—",
+tx:["Lénalidomide (anémie transfusion-dépendante)","Luspatercept, ASE selon profil"],notes:"<5 % blastes médullaires, <2 % sanguins.",atlas:"q:del(5q) myelodysplastic syndrome"},
+
+{id:"smd-sf3b1",cat:"SMD",name:"SMD avec mutation SF3B1",alias:"sf3b1 sideroblastes en couronne ring sideroblasts luspatercept",
+fab:"ARSI",who:"SMD-SF3B1 : VAF SF3B1 ≥5 %, sans del(5q), -7 ni caryotype complexe ; ≥15 % sidéroblastes en couronne si SF3B1 non muté",icc:"SMD avec SF3B1 muté (VAF ≥10 %), sans TP53 multi-hit ni RUNX1",
+risk:"fav",riskTxt:"Favorable (IPSS-M en tient compte).",
+kary:["K|Normal le plus souvent"],fish:["F|—"],pcr:["X|—"],ngs:["X|SF3B1 (hotspots K700E…) avec VAF ; panel myéloïde"],mrd:"—",
+tx:["Luspatercept (1re ligne possible chez le patient naïf d'ASE, ou après ASE)","ASE, imetelstat (SMD de bas risque transfusion-dépendant)"],
+notes:"SF3B1 + thrombocytose ≥450 G/L → SMD/NMP-SF3B1-T (souvent JAK2 V617F associé).",atlas:"q:SF3B1 myelodysplastic"},
+
+{id:"smd-tp53",cat:"SMD",name:"SMD avec inactivation biallélique de TP53",alias:"tp53 multi-hit biallelique",
+fab:"AREB",who:"SMD-biTP53 : ≥2 mutations TP53, ou 1 mutation + perte du 2e allèle (del 17p, CN-LOH)",icc:"SMD avec TP53 muté (multi-hit, ou VAF >10 % avec caryotype complexe) ; SMD/LAM avec TP53 muté si 10-19 % blastes",
+risk:"adv",riskTxt:"Très défavorable quel que soit le taux de blastes.",
+kary:["K|Complexe dans >90 %"],fish:["F|TP53/CEP17"],pcr:["X|—"],ngs:["X|TP53 avec VAF ; SNP-array pour la CN-LOH si disponible"],mrd:"—",
+tx:["HMA, essais, allogreffe discutée"],notes:"La preuve de biallélisme demande parfois FISH + NGS + SNP-array.",atlas:"q:TP53 myelodysplastic syndrome"},
+
+{id:"smd",cat:"SMD",name:"SMD : bilan cytogénétique général et IPSS-R / IPSS-M",alias:"smd mds ipss-r ipss-m monosomie 7 trisomie 8 20q -y faible blastes ib1 ib2 hypoplasique",
+fab:"AR, ARSI, AREB, AREB-t (le « AREB-t » est devenu LAM ou SMD/LAM)",
+who:"SMD-LB, SMD hypoplasique, SMD-IB1 (5-9 %), SMD-IB2 (10-19 %), SMD-f",icc:"SMD-NOS, SMD-EB (5-9 %), SMD/LAM (10-19 %)",
+risk:"var",riskTxt:"IPSS-R cytogénétique : très bon (-Y, del(11q)) ; bon (normal, del(5q), del(12p), del(20q), double avec del(5q)) ; intermédiaire (del(7q), +8, +19, i(17q), autre simple ou double) ; mauvais (-7, inv(3)/t(3q)/del(3q), double avec -7/7q-, complexe 3) ; très mauvais (complexe >3).",
+kary:["K|Caryotype médullaire indispensable (≥20 mitoses)","K|-Y, +8 ou del(20q) isolés ne suffisent pas à affirmer un SMD sans dysplasie (OMS)"],
+fish:["F|Panel SMD (5q, 7q, CEP8, 20q, TP53) si <20 mitoses ou échec"],pcr:["X|—"],
+ngs:["X|Panel NGS myéloïde : requis pour l'IPSS-M (31 gènes) et les entités définies génétiquement"],mrd:"—",
+tx:["Bas risque : ASE, luspatercept, imetelstat, lénalidomide (5q)","Haut risque : azacitidine, allogreffe","IDH1 muté R/R : ivosidenib"],
+notes:"IPSS-M (Bernard, NEJM Evid 2022) intègre la génétique moléculaire : demander le NGS dès le diagnostic.",atlas:"q:myelodysplastic syndrome cytogenetics"},
+
+// ================= NMP / LMC =================
+{id:"lmc",cat:"NMP",name:"Leucémie myéloïde chronique (LMC) · BCR::ABL1",alias:"lmc cml philadelphie ph t(9;22) bcr abl p210 e13a2 e14a2 imatinib asciminib itk rmm mmr",
+fab:"—",who:"LMC, BCR::ABL1+ : phase chronique ou blastique (phase accélérée supprimée ; PB ≥20 % blastes)",icc:"LMC : phases chronique, accélérée (10-19 % blastes) et blastique (≥20 %)",
+risk:"var",riskTxt:"Score ELTS au diagnostic. ACA haut risque (ELN 2025) : +8, +Ph, i(17q), +19, +17, +21, -7/7q-, 11q23, 3q26.2, caryotype complexe.",
+kary:["K|t(9;22)(q34.1;q11.2) : chromosome Philadelphie (~90-95 %)","K|Variants complexes (~5-10 %) ; Ph masqué (cryptique) ~1-2 % → FISH/PCR","K|Anomalies additionnelles (ACA) : à chercher au diagnostic et en cas d'échec"],
+fish:["F|BCR/ABL1 double fusion (détecte aussi les délétions der(9))"],
+pcr:["B|RT-PCR qualitative major / minor / micro : identifie le transcrit (p210 e13a2/e14a2 ~98 %, p190 e1a2, p230 e19a2)","X|RT-qPCR quantitative standardisée en échelle internationale (IS) : INDISPENSABLE au suivi (une RT-PCR qualitative ne suffit pas)"],
+ngs:["X|Mutations du domaine kinase ABL1 (NGS préféré, Sanger sinon) si résistance, alerte ou phase blastique"],
+mrd:"BCR::ABL1 IS tous les 3 mois. ELN 2025 : ≤10 % à 3 mois, ≤1 % à 6 mois, ≤0,1 % (RMM) à 12 mois. RM4 ≤0,01 %, RM4.5 ≤0,0032 %. Arrêt (TFR) possible : ITK >5 ans et RM4 >2 ans (critères minimaux), transcrit typique.",
+tx:["1re ligne : imatinib, dasatinib, nilotinib, bosutinib, asciminib (FDA, 1re ligne)","T315I : ponatinib ou asciminib","Transcrit atypique (~2 %) : suivi personnalisé (qPCR spécifique, ddPCR)"],
+notes:"Le transcrit p230 (micro) est associé à une neutrophilie ; le p190 en LMC est rare et de moins bon pronostic. Exclure BCR::ABL1 devant toute TE/MFP ou LMC atypique.",
+atlas:AT+"1117/chronic-myelogenous-leukaemia-(cml)"},
+
+{id:"pv",cat:"NMP",name:"Polyglobulie de Vaquez (PV)",alias:"pv vaquez polyglobulie jak2 v617f exon 12 ropeginterferon",
+fab:"—",who:"PV : Hb >16,5 g/dL (H) / >16 (F) ou Ht >49 % / >48 % + biopsie + JAK2",icc:"PV (mêmes critères)",
+risk:"var",riskTxt:"Risque thrombotique (âge >60 ans, antécédent de thrombose).",
+kary:["K|Non obligatoire ; anomalies possibles : +8, +9, del(20q), 9p CN-LOH"],fish:["F|—"],
+pcr:["J|JAK2 V617F (PCR allèle-spécifique, sensibilité ≤1 %) : ~95-97 % des PV","X|JAK2 exon 12 (~3 %) si V617F négatif → non couvert"],
+ngs:["X|Panel NGS si atypique (ASXL1, TET2…)"],mrd:"Charge allélique JAK2 V617F quantitative (qPCR/ddPCR) : utile sous interféron et après allogreffe.",
+tx:["Saignées (Ht <45 %), aspirine","Hydroxyurée ; ropeginterféron alfa-2b","Ruxolitinib si résistance/intolérance à l'hydroxyurée"],
+notes:"JAK2 V617F aussi dans les thromboses splanchniques sans polyglobulie et dans l'hématopoïèse clonale (CHIP, VAF faible).",atlas:"q:polycythemia vera JAK2"},
+
+{id:"te",cat:"NMP",name:"Thrombocytémie essentielle (TE)",alias:"te thrombocytemie calr mpl triple negatif",
+fab:"—",who:"TE : plaquettes ≥450 G/L + biopsie + mutation driver (ou clonalité)",icc:"TE",
+risk:"var",riskTxt:"IPSET-thrombosis. CALR type 1 : risque thrombotique plus faible.",
+kary:["K|Rarement anormal"],fish:["F|BCR/ABL1 si doute (exclure une LMC)"],
+pcr:["J|JAK2 V617F (~55-60 %)","X|CALR exon 9 (~20-25 % : type 1 del52, type 2 ins5) puis MPL W515 (~3-5 %) → non couverts","B|BCR::ABL1 pour exclure une LMC à présentation thrombocytaire"],
+ngs:["X|NGS si triple négatif (~10-15 %) ; SF3B1 (SMD/NMP-SF3B1-T)"],mrd:"—",
+tx:["Aspirine ; hydroxyurée, anagrélide, interféron selon risque","Anticorps anti-CALR muté : en essais"],
+notes:"Stratégie séquentielle JAK2 → CALR → MPL, ou panel NGS d'emblée.",atlas:"q:essential thrombocythemia CALR"},
+
+{id:"mfp",cat:"NMP",name:"Myélofibrose primitive (MFP) / post-PV / post-TE",alias:"myelofibrose primitive mfp prefibrotique jak2 calr mpl ruxolitinib momelotinib",
+fab:"—",who:"MFP préfibrotique et fibrotique",icc:"MFP précoce/préfibrotique et MFP",
+risk:"adv",riskTxt:"MIPSS70+ v2.0 / GIPSS : mutations à haut risque ASXL1, SRSF2, EZH2, IDH1/2, U2AF1 Q157 ; caryotype défavorable (complexe, +8, -7/7q-, i(17q), -5/5q-, 12p-, inv(3), 11q23) ; absence de CALR type 1.",
+kary:["K|Caryotype recommandé (pronostique) ; aspiration souvent « blanche » → caryotype sur sang possible"],fish:["F|Panel si échec"],
+pcr:["J|JAK2 V617F (~60 %)","X|CALR (~25-30 %), MPL (~5-10 %)"],
+ngs:["X|Panel NGS (pronostic, allogreffe)"],mrd:"—",
+tx:["JAK inhibiteurs : ruxolitinib, fédratinib, pacritinib (plaquettes <50 G/L), momélotinib (anémie)","Allogreffe (seul traitement curatif)"],
+notes:"C'est une NMP maligne clonale : à distinguer des fibroses médullaires secondaires (voir « Non malin »).",atlas:"q:primary myelofibrosis"},
+
+{id:"mastocytose",cat:"NMP",name:"Mastocytose systémique (MS)",alias:"mastocytose kit d816v tryptase avapritinib midostaurine alpha tryptasemie",
+fab:"—",who:"MS (indolente, couvante, agressive, SM-AHN, leucémie à mastocytes)",icc:"MS",
+risk:"var",riskTxt:"MS avancée : mutations SRSF2, ASXL1, RUNX1 (S/A/R) péjoratives.",
+kary:["K|Souvent normal (anomalies selon l'hémopathie associée)"],fish:["F|—"],
+pcr:["A|KIT D816V par PCR standard (~1 %) : sensibilité insuffisante pour une MS indolente","X|KIT D816V hautement sensible (ASO-qPCR ou ddPCR, ~0,01 %) sur moelle ± sang"],
+ngs:["X|NGS myéloïde (S/A/R) dans les formes avancées","X|Duplication TPSAB1 (alpha-tryptasémie héréditaire, ddPCR) si tryptase élevée"],
+mrd:"Charge allélique KIT D816V (ddPCR) sous traitement.",
+tx:["Avapritinib (MS avancée et indolente)","Midostaurine (MS avancée)","Traitements symptomatiques (anti-H1/H2, cromoglycate)"],
+notes:"La tryptase est un critère mineur ; corriger l'interprétation si alpha-tryptasémie héréditaire (OMS 2022).",atlas:"q:systemic mastocytosis KIT"},
+
+{id:"eos-tk",cat:"NMP",name:"Néoplasies M/L avec éosinophilie et fusion de tyrosine kinase",alias:"hypereosinophilie fip1l1 pdgfra chic2 4q12 pdgfrb etv6 fgfr1 8p11 pcm1 jak2 t(8;9) flt3 etv6 abl1 imatinib pemigatinib",
+fab:"—",who:"Néoplasies myéloïdes/lymphoïdes avec éosinophilie et fusion TK : PDGFRA, PDGFRB, FGFR1, JAK2, FLT3, ETV6::ABL1, autres",icc:"Idem (M/LN-eo avec fusion TK)",
+risk:"var",riskTxt:"PDGFRA/PDGFRB : excellent sous imatinib. FGFR1 : agressif.",
+kary:["K|PDGFRB : t(5;12)(q32;p13.2) ETV6::PDGFRB et autres 5q32","K|FGFR1 : t(8;13)(p11.2;q12.1) ZMYM2::FGFR1 et autres 8p11","K|JAK2 : t(8;9)(p22;p24.1) PCM1::JAK2","K|FIP1L1::PDGFRA : CRYPTIQUE (del(4)(q12q12))"],
+fish:["F|4q12 FIP1L1/CHIC2/PDGFRA (délétion CHIC2) — prioritaire","F|PDGFRB (5q32), FGFR1 (8p11), JAK2 (9p24) break-apart"],
+pcr:["X|RT-PCR nichée FIP1L1::PDGFRA"],
+ngs:["X|Panel NGS myéloïde ; KIT D816V (MS) ; clonalité TCR (variant lymphoïde d'HES)"],
+mrd:"RT-PCR FIP1L1::PDGFRA sous imatinib.",
+tx:["PDGFRA : imatinib 100 mg/j ; PDGFRB : imatinib 400 mg/j","FGFR1 : pémigatinib (FDA 2022, R/R ; non autorisé dans l'UE dans cette indication) puis allogreffe","PCM1::JAK2 : ruxolitinib (hors AMM) ; ETV6::ABL1 : ITK de 2e génération ; FLT3 : inhibiteurs FLT3 (hors AMM)"],
+notes:"Bilan type d'une hyperéosinophilie inexpliquée : FISH 4q12 + caryotype + NGS + KIT D816V + TCR.",atlas:"q:FIP1L1 PDGFRA"},
+
+{id:"lmmc",cat:"SMD/NMP",name:"Leucémie myélomonocytaire chronique (LMMC)",alias:"lmmc cmml monocytose tet2 srsf2 asxl1",
+fab:"LMMC (classée en SMD par la FAB)",who:"LMMC : monocytes ≥0,5 G/L et ≥10 % ; SMD-LMMC (GB <13 G/L) vs NMP-LMMC (≥13)",icc:"LMMC (monocytes ≥0,5 G/L et ≥10 %), clonalité ou critères morphologiques",
+risk:"var",riskTxt:"CPSS-Mol : ASXL1, NRAS, RUNX1, SETBP1 péjoratifs ; caryotype haut risque (+8, -7/7q-, complexe).",
+kary:["K|Anormal dans ~30 % : +8, -7/7q-, -Y, complexe"],fish:["F|Exclure PDGFRA/PDGFRB/FGFR1/JAK2 si éosinophilie"],
+pcr:["B|BCR::ABL1 pour exclure une LMC (p190 notamment)"],
+ngs:["X|TET2 (~60 %), SRSF2 (~50 %), ASXL1 (~40 %), RAS : NGS indispensable (clonalité)"],mrd:"—",
+tx:["Hypométhylants (azacitidine, décitabine), hydroxyurée (forme proliférative)","Allogreffe"],
+notes:"Monocytose réactionnelle fréquente : la clonalité NGS est clé (voir « Non malin »).",atlas:"q:chronic myelomonocytic leukemia"},
+
+{id:"cnl",cat:"SMD/NMP",name:"Leucémie chronique à neutrophiles (LNC) / SMD-NMP avec neutrophilie (ex-LMC atypique)",alias:"lnc cnl csf3r t618i setbp1 etnk1 lmc atypique acml",
+fab:"—",who:"LNC (NMP) ; SMD/NMP avec neutrophilie",icc:"LNC ; LMC atypique",risk:"adv",riskTxt:"Pronostic réservé.",
+kary:["K|Souvent normal"],fish:["F|—"],pcr:["B|BCR::ABL1 négatif obligatoire (penser au p230)"],
+ngs:["X|CSF3R T618I (LNC), SETBP1, ETNK1 (LMC atypique), ASXL1"],mrd:"—",
+tx:["Ruxolitinib (CSF3R proximal muté, hors AMM)","Hydroxyurée, allogreffe"],notes:"—",atlas:"q:CSF3R chronic neutrophilic leukemia"},
+
+{id:"lmmj",cat:"SMD/NMP",name:"Leucémie myélomonocytaire juvénile (LMMJ)",alias:"jmml lmmj ptpn11 nf1 cbl kras nras monosomie 7 enfant",
+fab:"—",who:"LMMJ (classée en NMP par l'OMS 2022)",icc:"LMMJ (sortie des SMD/NMP ; catégorie pédiatrique / prédisposition germinale)",risk:"var",riskTxt:"PTPN11 et monosomie 7 péjoratifs ; CBL germinal souvent régressif.",
+kary:["K|Monosomie 7 (~25 %)"],fish:["F|CEP7 / 7q31"],pcr:["B|BCR::ABL1 négatif"],
+ngs:["X|PTPN11, NRAS, KRAS, NF1, CBL (germinal ou somatique : tester l'ADN constitutionnel)"],mrd:"—",
+tx:["Allogreffe ; azacitidine en attente de greffe (FDA 2022)"],notes:"Enfant <6 ans ; rechercher un syndrome de Noonan / NF1.",atlas:"q:juvenile myelomonocytic leukemia"},
+
+// ================= LAL =================
+{id:"lal-ph",cat:"LAL",name:"LAL-B Ph+ · BCR::ABL1",alias:"lal ph+ philadelphie bcr abl p190 e1a2 p210 ikzf1 ponatinib blinatumomab",
+fab:"L1 / L2",who:"LAL-B avec fusion BCR::ABL1",icc:"LAL-B avec t(9;22)/BCR::ABL1 : atteinte lymphoïde seule vs multilignée (« CML-like »)",
+risk:"adv",riskTxt:"Historiquement très défavorable ; transformé par les ITK + blinatumomab. IKZF1plus péjoratif.",
+kary:["K|t(9;22)(q34.1;q11.2) ; +Ph, -7, del(9p) associées"],fish:["F|BCR/ABL1 double fusion (résultat rapide pour ITK précoce)"],
+pcr:["B|RT-PCR BCR::ABL1 : p190 (minor, e1a2) ~70-80 % adulte ; p210 (major) ~20-30 %","X|RT-qPCR quantitative pour la MRD"],
+ngs:["X|MLPA / NGS : délétions IKZF1, CDKN2A/B, PAX5 ; mutations ABL1 (T315I) à la rechute"],
+mrd:"RT-qPCR BCR::ABL1 + MRD IG/TR (PCR ou NGS) ou cytométrie ; une discordance suggère une forme multilignée.",
+tx:["ITK dès le diagnostic : imatinib, dasatinib, ponatinib (FDA 2024, 1re ligne avec chimiothérapie)","Blinatumomab, régimes sans chimiothérapie (ponatinib-blinatumomab)","Allogreffe selon la MRD"],
+notes:"Envoyer le transcrit en urgence : il conditionne l'ajout d'un ITK.",atlas:"q:t(9;22) BCR ABL1 acute lymphoblastic leukemia"},
+
+{id:"lal-phlike",cat:"LAL",name:"LAL-B Ph-like (BCR::ABL1-like)",alias:"ph-like crlf2 p2ry8 jak2 abl2 pdgfrb csf1r epor ikzf1 ruxolitinib",
+fab:"L1 / L2",who:"LAL-B avec caractéristiques BCR::ABL1-like",icc:"LAL-B BCR::ABL1-like : classe ABL réarrangée, JAK-STAT activée, NOS",
+risk:"adv",riskTxt:"Défavorable ; fréquent chez l'adolescent/adulte jeune (~20-25 %).",
+kary:["K|Souvent normal ou non spécifique"],
+fish:["F|CRLF2 break-apart (P2RY8::CRLF2, IGH::CRLF2 : ~50 % des Ph-like)","F|ABL1, ABL2, PDGFRB, CSF1R, JAK2 break-apart"],
+pcr:["X|Panel de fusions ARN / RT-PCR spécifiques"],
+ngs:["X|RNA-seq (signature + fusions) ; mutations JAK1/2, IL7R ; délétion IKZF1","C|CMF : surexpression CRLF2 (TSLPR)"],
+mrd:"IG/TR ou cytométrie.",
+tx:["Classe ABL (ABL1, ABL2, PDGFRB, CSF1R) : ajouter un ITK (imatinib/dasatinib)","JAK-STAT : ruxolitinib en essais","Blinatumomab, inotuzumab"],
+notes:"CRLF2 surexprimé fréquent dans les LAL du syndrome de Down.",atlas:"q:Ph-like acute lymphoblastic leukemia CRLF2"},
+
+{id:"lal-etv6",cat:"LAL",name:"LAL-B avec ETV6::RUNX1 · t(12;21)",alias:"etv6 runx1 tel aml1 t(12;21) enfant",
+fab:"L1",who:"LAL-B avec fusion ETV6::RUNX1",icc:"LAL-B avec t(12;21)(p13.2;q22.1)/ETV6::RUNX1",
+risk:"fav",riskTxt:"Favorable (enfant).",
+kary:["K|CRYPTIQUE au caryotype ; délétion de l'autre ETV6 fréquente"],fish:["F|ETV6/RUNX1 (extra-signal ou double fusion) : indispensable"],
+pcr:["X|RT-PCR ETV6::RUNX1"],ngs:["X|ETV6::RUNX1-like (ICC provisoire, OMS) : RNA-seq"],mrd:"IG/TR, cytométrie.",
+tx:["Protocoles de risque standard"],notes:"Anomalie la plus fréquente des LAL de l'enfant (~25 %).",atlas:AT+"1073/t(12;21)(p13;q22)"},
+
+{id:"lal-hyper",cat:"LAL",name:"LAL-B hyperdiploïde haute (51-65 chromosomes)",alias:"hyperdiploidie +4 +10 +17 +21 +x",
+fab:"L1",who:"LAL-B avec hyperdiploïdie haute",icc:"Idem",risk:"fav",riskTxt:"Favorable, surtout avec +4, +10, +17.",
+kary:["K|Gains de X, 4, 6, 10, 14, 17, 18, 21 (x2)"],fish:["F|Centromériques 4/10/17 si caryotype pauvre"],pcr:["X|—"],
+ngs:["C|CMF : index ADN >1,16"],mrd:"IG/TR, cytométrie.",tx:["Risque standard"],
+notes:"Piège : hypodiploïdie « masquée » (doublement d'un clone presque haploïde) qui mime une hyperdiploïdie → index ADN, SNP-array (pertes d'hétérozygotie diffuses).",atlas:"q:hyperdiploid acute lymphoblastic leukemia"},
+
+{id:"lal-hypo",cat:"LAL",name:"LAL-B hypodiploïde (<44 chromosomes)",alias:"hypodiploidie quasi haploide tp53 li fraumeni",
+fab:"L1 / L2",who:"LAL-B avec hypodiploïdie",icc:"LAL-B presque haploïde (24-31) · LAL-B faiblement hypodiploïde (32-39)",
+risk:"adv",riskTxt:"Très défavorable.",
+kary:["K|Presque haploïde 24-31 ; faiblement hypodiploïde 32-39 ; souvent doublée (masquée)"],fish:["F|Centromériques multiples"],pcr:["X|—"],
+ngs:["X|TP53 (~90 % des faiblement hypodiploïdes ; germinal chez ~40-50 % des enfants : Li-Fraumeni)","X|Voies RAS (presque haploïdes)"],mrd:"IG/TR.",
+tx:["Protocoles haut risque, allogreffe selon MRD","Conseil génétique si TP53 germinal"],notes:"—",atlas:"q:hypodiploid acute lymphoblastic leukemia"},
+
+{id:"lal-kmt2a",cat:"LAL",name:"LAL-B avec réarrangement KMT2A (dont t(4;11))",alias:"kmt2a mll af4 aff1 t(4;11) nourrisson menin",
+fab:"L1 / L2",who:"LAL-B avec réarrangement KMT2A",icc:"LAL-B avec t(4;11)(q21.3;q23.3)/KMT2A::AFF1 · autres KMT2A",
+risk:"adv",riskTxt:"Défavorable, surtout chez le nourrisson.",
+kary:["K|t(4;11)(q21.3;q23.3) ; t(11;19)(q23.3;p13.3) MLLT1 ; t(9;11)"],fish:["F|KMT2A break-apart"],
+pcr:["X|RT-PCR KMT2A::AFF1"],ngs:["X|Panel de fusions si partenaire inconnu"],mrd:"IG/TR, cytométrie.",
+tx:["Protocoles nourrisson avec blinatumomab","Revumenib (R/R, dès 1 an)","Risque de switch de lignée (myéloïde) sous anti-CD19"],
+notes:"~70-80 % des LAL du nourrisson <1 an.",atlas:AT+"1051/t(4;11)(q21;q23)-kmt2a-aff1"},
+
+{id:"lal-tcf3",cat:"LAL",name:"LAL-B avec TCF3::PBX1 · t(1;19) (et TCF3::HLF)",alias:"tcf3 pbx1 e2a t(1;19) tcf3 hlf t(17;19)",
+fab:"L1",who:"LAL-B avec fusion TCF3::PBX1 · LAL-B avec TCF3::HLF",icc:"Idem",
+risk:"int",riskTxt:"TCF3::PBX1 : favorable/intermédiaire avec les protocoles actuels (rechutes méningées). TCF3::HLF : très défavorable.",
+kary:["K|t(1;19)(q23.3;p13.3), le plus souvent déséquilibrée der(19)t(1;19)","K|t(17;19)(q22;p13.3) TCF3::HLF"],
+fish:["F|TCF3 break-apart ou TCF3/PBX1"],pcr:["X|RT-PCR TCF3::PBX1"],ngs:["—"],mrd:"IG/TR, cytométrie.",
+tx:["Protocoles intensifiés ; TCF3::HLF : blinatumomab, CAR-T, allogreffe"],notes:"—",atlas:"q:t(1;19)(q23;p13) TCF3 PBX1"},
+
+{id:"lal-iamp21",cat:"LAL",name:"LAL-B avec iAMP21",alias:"iamp21 amplification 21 runx1",
+fab:"L1 / L2",who:"LAL-B avec iAMP21",icc:"Idem",risk:"adv",riskTxt:"Défavorable sous protocole standard ; amélioré par l'intensification.",
+kary:["K|Chromosome 21 anormal (souvent non reconnu)"],fish:["F|RUNX1 : ≥5 copies (≥3 copies supplémentaires sur un seul chr 21 anormal) — la sonde ETV6/RUNX1 le révèle"],
+pcr:["X|—"],ngs:["X|SNP-array / CGH"],mrd:"IG/TR.",tx:["Protocole haut risque"],
+notes:"Porteurs de rob(15;21) constitutionnelle prédisposés.",atlas:AT+"1382/dup(21q)-amplified-(runx1)"},
+
+{id:"lal-autres",cat:"LAL",name:"LAL-B : autres sous-types génétiques",alias:"dux4 erg znf384 mef2d pax5 ikzf1 n159y igh il3 rna-seq",
+fab:"L1 / L2",who:"LAL-B avec autres anomalies génétiques définies (DUX4, MEF2D, ZNF384, NUTM1, IG::MYC…)",icc:"Entités provisoires : DUX4-r, MEF2D-r, ZNF384-r, NUTM1-r, PAX5alt, PAX5 P80R, IKZF1 N159Y, ETV6::RUNX1-like…",
+risk:"var",riskTxt:"DUX4-r et ZNF384-r : plutôt favorables ; MEF2D-r : défavorable.",
+kary:["K|Souvent normal (réarrangements cryptiques)"],fish:["F|ZNF384 break-apart, IGH break-apart (IGH::DUX4)"],pcr:["X|—"],
+ngs:["X|RNA-seq / panel de fusions ; MLPA IKZF1/CDKN2A/PAX5"],mrd:"IG/TR.",tx:["Selon le groupe de risque MRD"],
+notes:"DUX4-r : délétions ERG, CD2+. ZNF384-r : coexpression CD13/CD33 (cf. LA phénotype mixte). IGH::IL3 : éosinophilie.",atlas:"q:DUX4 acute lymphoblastic leukemia"},
+
+{id:"lal-t",cat:"LAL",name:"LAL-T et ETP-LAL",alias:"lal-t etp tal1 stil tlx1 tlx3 notch1 fbxw7 cdkn2a nup214 abl1 picalm mllt10 nelarabine",
+fab:"L1 / L2",who:"LAL-T ; ETP-LAL (précurseur T précoce)",icc:"LAL-T avec sous-types provisoires (TAL1, TLX1, TLX3, HOXA, LMO1/2, NKX2-1…) ; ETP-LAL",
+risk:"var",riskTxt:"MRD = principal facteur pronostique.",
+kary:["K|Translocations TR (14q11.2 TRA/D, 7q34 TRB) : t(10;14) TLX1, t(1;14) TAL1, t(11;14)(p13;q11) LMO2","K|t(5;14)(q35.1;q32.2) BCL11B/TLX3 : CRYPTIQUE ; pas de transcrit de fusion (TLX3 activé par l'enhancer BCL11B) → FISH, pas de RT-PCR","K|del(9p) CDKN2A (~70 %)"],
+fish:["F|STIL::TAL1 (délétion 1p33 cryptique ~20-25 %)","F|TLX3, TLX1, TRA/D, TRB break-apart ; CDKN2A ; ABL1 (amplification épisomale NUP214::ABL1 ~6 %)"],
+pcr:["X|RT-PCR STIL::TAL1, PICALM::MLLT10 t(10;11), SET::NUP214"],
+ngs:["X|NOTCH1/FBXW7 (~60 %) ; ETP : FLT3, RAS, DNMT3A, IDH (profil myéloïde)"],mrd:"IG/TR ou cytométrie.",
+tx:["Protocoles LAL-T ; nélarabine","NUP214::ABL1 : ITK","ETP : vénétoclax en essais"],notes:"—",atlas:"q:T-cell acute lymphoblastic leukemia TAL1"},
+
+{id:"lamp",cat:"LAL",name:"Leucémies de lignée ambiguë / phénotype mixte (LAPM)",alias:"mpal lapm alal bcl11b znf384 phenotype mixte",
+fab:"—",who:"LAPM avec BCR::ABL1 · avec KMT2A-r · avec ZNF384-r · LALA avec BCL11B-r ; autres LAPM B/myéloïde, T/myéloïde",icc:"LAPM avec BCR::ABL1, KMT2A-r ; pas d'entité LAPM BCL11B (classée en LAL-ETP « BCL11B-activée »)",
+risk:"adv",riskTxt:"Défavorable en général.",
+kary:["K|t(9;22) ; 11q23.3 ; t(12;17)/ZNF384 ; t(2;14)(q22;q32)/BCL11B"],fish:["F|BCR/ABL1, KMT2A, ZNF384, BCL11B break-apart"],
+pcr:["B|RT-PCR BCR::ABL1"],ngs:["X|RNA-seq, panel myéloïde"],mrd:"Cytométrie, IG/TR.",tx:["Protocoles type LAL (+ ITK si BCR::ABL1), allogreffe"],notes:"—",atlas:"q:mixed phenotype acute leukemia"},
+
+// ================= LLC / B matures =================
+{id:"llc",cat:"Lymphoïde B",name:"Leucémie lymphoïde chronique (LLC)",alias:"llc cll 13q14 trisomie 12 11q atm 17p tp53 ighv caryotype complexe btk venetoclax",
+fab:"—",who:"LLC/LL (MBL comme précurseur)",icc:"LLC/LL",
+risk:"var",riskTxt:"Hiérarchie de Döhner : del(17p) > del(11q) > +12 > normal > del(13q) isolée. TP53 altéré et IGHV non muté = défavorables ; caryotype complexe ≥5 anomalies = très défavorable (≥3 : intermédiaire).",
+kary:["K|Caryotype sur culture stimulée (CpG-ODN + IL-2) pour le caryotype complexe"],
+fish:["F|Panel LLC : 13q14 (D13S319), CEP12, 11q22 (ATM), 17p13 (TP53) — avant chaque ligne de traitement"],
+pcr:["X|Statut mutationnel IGHV (séquençage ; muté si ≥2 % de divergence, recommandations ERIC) ; sous-ensemble stéréotypé #2 = défavorable"],
+ngs:["X|Mutation TP53 (avant CHAQUE ligne, iwCLL/ERIC) ; à la progression : BTK C481, PLCG2, BCL2 G101V"],
+mrd:"Cytométrie (10⁻⁴ ou 10⁻⁵) ou NGS IGH, surtout sous traitements à durée fixe.",
+tx:["TP53 altéré : inhibiteur de BTK en continu (ibrutinib, acalabrutinib, zanubrutinib) ; éviter l'immunochimiothérapie","Durée fixe : vénétoclax + obinutuzumab, acalabrutinib + vénétoclax (FDA 02/2026), ibrutinib + vénétoclax","Après BTKi covalent : pirtobrutinib"],
+notes:"La FISH TP53 seule ne suffit pas : ~30 % des altérations TP53 sont des mutations sans délétion.",atlas:"q:chronic lymphocytic leukemia cytogenetics"},
+
+{id:"lcm",cat:"Lymphoïde B",name:"Lymphome à cellules du manteau (LCM)",alias:"manteau lcm mcl t(11;14) ccnd1 cycline d1 sox11 ccnd2",
+fab:"—",who:"LCM ; LCM leucémique non nodal ; néoplasie à cellules du manteau in situ",icc:"Idem",
+risk:"var",riskTxt:"TP53 muté/del(17p), Ki-67 ≥30 %, forme blastoïde = haut risque.",
+kary:["K|t(11;14)(q13.3;q32.33) ~95 %"],fish:["F|IGH/CCND1 double fusion","F|Si négative et cycline D1-/SOX11+ : CCND2 break-apart (partenaires IGK/IGL)","F|TP53/17p"],
+pcr:["X|—"],ngs:["X|TP53 (au diagnostic, change la stratégie)"],mrd:"PCR IGH ou cytométrie.",
+tx:["BTKi (acalabrutinib + bendamustine-rituximab FDA 01/2025, ibrutinib)","R/R après BTKi : pirtobrutinib, brexucabtagene (CAR-T), sonrotoclax (FDA 05/2026)","TP53 muté : éviter la chimiothérapie intensive seule"],
+notes:"La t(11;14) se voit aussi dans le myélome (sans signification « manteau »).",atlas:AT+"2021/t(11;14)(q13;q32)-igh-ccnd1"},
+
+{id:"lf",cat:"Lymphoïde B",name:"Lymphome folliculaire (LF)",alias:"folliculaire lf t(14;18) bcl2 ezh2 tazemetostat 1p36",
+fab:"—",who:"LF classique ; LF à caractéristiques inhabituelles ; LF de type pédiatrique ; LF duodénal",icc:"LF (grades 1-2, 3A) ; LF de type pédiatrique ; LF testiculaire",
+risk:"var",riskTxt:"FLIPI ; POD24 = principal marqueur péjoratif.",
+kary:["K|t(14;18)(q32.33;q21.3) ~85-90 % des LF de grade 1-2"],fish:["F|IGH/BCL2 double fusion ou BCL2 break-apart","F|1p36 (LF diffus BCL2-négatif, inguinal)"],
+pcr:["X|PCR IGH::BCL2 (MBR/mcr) : MRD de sensibilité limitée"],ngs:["X|EZH2 (~25 %) ; type pédiatrique : MAP2K1, TNFRSF14"],
+mrd:"PCR IGH::BCL2 (protocoles de recherche).",
+tx:["Anti-CD20 ± chimiothérapie ; R2 ; bispécifiques (mosunetuzumab, epcoritamab), tafasitamab + R2, CAR-T","EZH2 muté R/R : tazemetostat"],
+notes:"Piège : des cellules t(14;18)+ circulent à bas niveau chez des sujets sains → une PCR positive isolée ne fait pas le diagnostic.",atlas:"q:t(14;18)(q32;q21) IGH BCL2 follicular lymphoma"},
+
+{id:"lbdgc",cat:"Lymphoïde B",name:"LBDGC et lymphomes B de haut grade (double hit)",alias:"dlbcl lbdgc hgbl double hit triple hit myc bcl2 bcl6 11q",
+fab:"—",who:"LBDGC/HGBL avec réarrangements MYC et BCL2 ; HGBL NOS ; HGBL avec aberration 11q",icc:"HGBL avec MYC et BCL2 ; HGBL avec MYC et BCL6 (provisoire) ; lymphome Burkitt-like avec aberration 11q",
+risk:"adv",riskTxt:"MYC + BCL2 réarrangés : défavorable. MYC+BCL6 : entité ICC seulement (OMS : LBDGC NOS ou HGBL NOS).",
+kary:["K|Rarement fait (biopsie) ; utile sur liquide/moelle"],
+fish:["F|MYC break-apart (+ IGH/MYC pour le partenaire : partenaire IG plus péjoratif)","F|BCL2 et BCL6 break-apart si MYC réarrangé (ou d'emblée selon protocole)","F|11q : gain 11q23 + perte 11q24-qter (si morphologie Burkitt-like sans MYC)"],
+pcr:["X|—"],ngs:["X|Profils COO / LymphGen en recherche"],mrd:"ADN tumoral circulant (recherche).",
+tx:["Pola-R-CHP ou R-CHOP en 1re ligne","CAR-T en 2e ligne (axi-cel, liso-cel) ; bispécifiques (glofitamab, epcoritamab)"],
+notes:"FISH MYC recommandée sur tous les LBDGC de haut risque/GCB selon les pratiques locales.",atlas:AT+"1613/double-hit-lymphoma-(dhl)-br-triple-hit-lymphoma-(thl)"},
+
+{id:"burkitt",cat:"Lymphoïde B",name:"Lymphome / leucémie de Burkitt (ex-LAL3)",alias:"burkitt lal3 l3 myc t(8;14) t(2;8) t(8;22) igh igk igl ebv",
+fab:"L3 (« LAL3 » : n'est plus une LAL, traité comme un Burkitt)",who:"Lymphome de Burkitt (EBV+ / EBV-)",icc:"Lymphome de Burkitt",
+risk:"var",riskTxt:"Excellent pronostic sous protocoles intensifs courts.",
+kary:["K|t(8;14)(q24.21;q32.33) ~80 % ; t(2;8)(p11.2;q24.21) ~15 % ; t(8;22)(q24.21;q11.22) ~5%","K|Absence de réarrangement BCL2/BCL6"],
+fish:["F|MYC break-apart + IGH/MYC/CEP8 (certains points de cassure lointains échappent à la break-apart)","F|BCL2 / BCL6 pour exclure un HGBL"],
+pcr:["X|—"],ngs:["X|ID3, TCF3, CCND3"],mrd:"—",tx:["R-CODOX-M/IVAC, DA-EPOCH-R, protocoles LMB/Inter-B-NHL (enfant) ; prophylaxie neuroméningée"],
+notes:"Urgence (lyse tumorale). Si MYC négatif avec morphologie Burkitt : penser aberration 11q.",atlas:"q:t(8;14)(q24;q32) MYC IGH Burkitt"},
+
+{id:"lzm",cat:"Lymphoïde B",name:"Lymphomes de la zone marginale (MALT, splénique, nodal)",alias:"malt lzm t(11;18) birc3 malt1 t(14;18) igh malt1 t(1;14) bcl10 foxp1 t(3;14) splenique 7q",
+fab:"—",who:"LZM extraganglionnaire (MALT), splénique, ganglionnaire ; LZM pédiatrique",icc:"Idem",
+risk:"var",riskTxt:"t(11;18) gastrique : résistance à l'éradication d'H. pylori.",
+kary:["K|t(11;18)(q21;q21) BIRC3::MALT1 (estomac, poumon)","K|t(14;18)(q32;q21) IGH::MALT1 (annexes oculaires, glandes salivaires, foie)","K|t(1;14)(p22;q32) IGH::BCL10 ; t(3;14)(p14;q32) IGH::FOXP1 (thyroïde, peau)","K|Trisomies 3 et 18 ; del(7q) dans le LZM splénique (~30 %)"],
+fish:["F|MALT1 break-apart (+ BIRC3/MALT1)","F|7q31-q32 (splénique)"],pcr:["X|RT-PCR BIRC3::MALT1 possible"],
+ngs:["X|Splénique : KLF2, NOTCH2"],mrd:"—",
+tx:["Éradication d'H. pylori (MALT gastrique sans t(11;18))","Rituximab ± chimiothérapie ; zanubrutinib ; liso-cel (FDA 12/2025, R/R)"],
+notes:"Ne pas confondre la t(14;18) IGH::MALT1 avec la t(14;18) IGH::BCL2 du LF (même formule, gènes différents).",atlas:"q:t(11;18)(q21;q21) BIRC3 MALT1"},
+
+{id:"waldenstrom",cat:"Lymphoïde B",name:"Lymphome lymphoplasmocytaire / Waldenström",alias:"waldenstrom llp myd88 l265p cxcr4 igm",
+fab:"—",who:"Lymphome lymphoplasmocytaire (MW si IgM)",icc:"Idem",risk:"var",riskTxt:"CXCR4 muté : réponse plus lente aux BTKi ; TP53 péjoratif.",
+kary:["K|del(6q) (~30-50 %), +4"],fish:["F|6q, TP53"],
+pcr:["X|MYD88 L265P par PCR allèle-spécifique (ASO-qPCR/ddPCR) sur moelle : ~90-95 %"],ngs:["X|CXCR4 (WHIM-like ~30-40 %), TP53"],mrd:"—",
+tx:["BTKi (zanubrutinib, ibrutinib) ; bendamustine-rituximab ; DRC"],
+notes:"MYD88 L265P aussi dans la MGUS IgM, les LBDGC ABC et les lymphomes cérébraux primitifs. Myélome IgM : MYD88 non muté, souvent t(11;14).",atlas:"q:Waldenstrom MYD88"},
+
+{id:"tricho",cat:"Lymphoïde B",name:"Leucémie à tricholeucocytes (LT) et formes apparentées",alias:"tricholeucocyte hcl braf v600e map2k1 variant",
+fab:"—",who:"LT ; « variant » renommé lymphome B splénique à nucléoles proéminents",icc:"LT ; LT-variant (provisoire)",risk:"fav",riskTxt:"Excellent pronostic.",
+kary:["K|Non contributif"],fish:["F|—"],pcr:["X|BRAF V600E (PCR allèle-spécifique, NGS ou IHC VE1) : ~100 % des LT classiques"],
+ngs:["X|Variant : MAP2K1 (~50 %), BRAF non muté ; LT IGHV4-34 : BRAF non muté"],mrd:"Cytométrie.",
+tx:["Cladribine ± rituximab","R/R : vémurafénib ± rituximab"],notes:"BRAF V600E aussi : histiocytose langerhansienne, Erdheim-Chester.",atlas:"q:hairy cell leukemia BRAF"},
+
+{id:"myelome",cat:"Plasmocytes",name:"Myélome multiple et néoplasies plasmocytaires",alias:"myelome mm igh t(4;14) fgfr3 nsd2 t(14;16) maf t(14;20) mafb t(11;14) ccnd1 1q cks1b 1p32 cdkn2c 17p tp53 hyperdiploidie mgus smm amylose",
+fab:"—",who:"MGUS, myélome indolent, myélome, leucémie à plasmocytes, amylose AL",icc:"Idem",
+risk:"var",riskTxt:"IMWG 2025 (haut risque si ≥1) : del(17p) ≥20 % des plasmocytes et/ou mutation TP53 ; t(4;14), t(14;16) ou t(14;20) AVEC gain/amp 1q et/ou del(1p32) ; del(1p32) biallélique ; del(1p32) monoallélique + 1q+ ; β2m ≥5,5 mg/L avec créatinine normale. Une t(4;14) isolée ou un 1q+ isolé ne suffisent plus.",
+kary:["K|Peu rentable (plasmocytes peu prolifératifs) ; hyperdiploïdie (trisomies impaires 3, 5, 7, 9, 11, 15, 19, 21)"],
+fish:["F|FISH sur plasmocytes TRIÉS CD138+ (ou cIg-FISH) : IGH break-apart → t(4;14) FGFR3/NSD2, t(11;14) CCND1, t(14;16) MAF, t(14;20) MAFB","F|17p13 (TP53), 1q21 (CKS1B : gain 3 copies, amplification ≥4), 1p32 (CDKN2C/FAF1)","F|Centromériques (hyperdiploïdie) en option"],
+pcr:["X|—"],ngs:["X|Mutation TP53 (recommandée par l'IMWG 2025)"],mrd:"NGS (clonoSEQ) ou cytométrie de nouvelle génération (10⁻⁵ à 10⁻⁶).",
+tx:["Quadruplets anti-CD38 (Dara-VRd)","Bispécifiques (téclistamab, elranatamab, talquétamab, linvoseltamab), CAR-T (ide-cel, cilta-cel), bélantamab","t(11;14) : vénétoclax (hors AMM, essais) ; amylose AL t(11;14) fréquente (~50 %)","Myélome indolent à haut risque : daratumumab (FDA 11/2025)"],
+notes:"Le del(13q) n'est plus un critère de haut risque en FISH. Leucémie à plasmocytes = ≥5 % de plasmocytes circulants (IMWG 2021).",atlas:AT+"1776/multiple-myeloma"},
+
+// ================= T / autres =================
+{id:"alcl",cat:"Lymphoïde T",name:"Lymphome anaplasique à grandes cellules (LAGC) ALK+ / ALK-",alias:"lagc alcl alk npm1 t(2;5) dusp22 tp63 crizotinib brentuximab",
+fab:"—",who:"LAGC ALK+ ; LAGC ALK- ; LAGC associé aux implants mammaires",icc:"Idem (ALK- : DUSP22-r, TP63-r décrits)",
+risk:"var",riskTxt:"ALK+ : favorable. ALK- DUSP22-r : plutôt favorable ; TP63-r : défavorable.",
+kary:["K|t(2;5)(p23.2;q35.1) NPM1::ALK (~80 % des ALK+) ; variants (TPM3, ATIC, CLTC…)"],
+fish:["F|ALK break-apart","F|DUSP22 (6p25.3) et TP63 break-apart pour les ALK-"],pcr:["X|RT-PCR NPM1::ALK (MRD en pédiatrie)"],
+ngs:["X|JAK/STAT3 (ALK-)"],mrd:"RT-PCR NPM1::ALK (pédiatrie).",
+tx:["Brentuximab védotine + CHP","ALK+ R/R : crizotinib (FDA, enfant/adulte jeune), alectinib (hors AMM)"],notes:"IHC ALK : le profil de marquage oriente le partenaire.",atlas:"q:t(2;5)(p23;q35) NPM1 ALK"},
+
+{id:"lymphT",cat:"Lymphoïde T",name:"Autres hémopathies T : T-PLL, TFH/angio-immunoblastique",alias:"t-pll tcl1a inv(14) t(14;14) mtcp1 aitl tfh rhoa g17v tet2 idh2",
+fab:"—",who:"T-PLL ; lymphome TFH nodal de type angio-immunoblastique",icc:"T-PLL ; lymphome T folliculaire helper (AITL)",risk:"adv",riskTxt:"T-PLL et AITL : agressifs.",
+kary:["K|T-PLL : inv(14)(q11.2q32.1) ou t(14;14) TCL1A (~80 %), t(X;14)(q28;q11.2) MTCP1, i(8q) / +8q","K|AITL : +3, +5, +21"],
+fish:["F|TCL1A break-apart ; ATM (11q22)"],pcr:["X|Clonalité TCR (BIOMED-2/EuroClonality)"],
+ngs:["X|T-PLL : ATM, JAK/STAT ; AITL : TET2, RHOA G17V (~60 %), IDH2 R172 (~20-30 %), DNMT3A"],mrd:"—",
+tx:["T-PLL : alemtuzumab puis allogreffe","AITL : CHOP ± brentuximab si CD30+ ; azacitidine / inhibiteurs IDH2 en essais"],notes:"—",atlas:"q:T-cell prolymphocytic leukemia TCL1A"},
+
+{id:"histio",cat:"Lymphoïde T",name:"Néoplasies histiocytaires (Langerhans, Erdheim-Chester)",alias:"histiocytose lch erdheim chester braf v600e map2k1 cobimetinib",
+fab:"—",who:"Histiocytose langerhansienne ; Erdheim-Chester ; Rosai-Dorfman",icc:"—",risk:"var",riskTxt:"Atteinte d'organes à risque = péjoratif.",
+kary:["K|Non contributif"],fish:["F|—"],pcr:["X|BRAF V600E (~50-60 %)"],ngs:["X|MAP2K1 (~20-30 %), ARAF, autres MAPK"],mrd:"—",
+tx:["BRAF V600E : vémurafénib (Erdheim-Chester, FDA) ; dabrafénib","Cobimétinib (néoplasies histiocytaires, FDA 2022)"],notes:"—",atlas:"q:Langerhans cell histiocytosis BRAF"}
+];
+
+const FAB = [
+["M0","LAM peu différenciée","Pas d'anomalie spécifique ; RUNX1 muté, caryotype complexe fréquents","LAM-MR, LAM avec RUNX1 (selon génétique)"],
+["M1","LAM sans maturation","NPM1, FLT3-ITD, CEBPA ; t(9;22) rare","Selon anomalie définissante"],
+["M2","LAM avec maturation","t(8;21) RUNX1::RUNX1T1 ; t(6;9) DEK::NUP214","LAM avec RUNX1::RUNX1T1 / DEK::NUP214"],
+["M3 / M3v","Leucémie aiguë promyélocytaire","t(15;17) PML::RARA ; variants RARA","LAP avec PML::RARA"],
+["M4","LAM myélomonocytaire","NPM1, KMT2A-r","Selon génétique"],
+["M4Eo","LAM myélomonocytaire avec éosinophiles anormaux","inv(16)/t(16;16) CBFB::MYH11","LAM avec CBFB::MYH11"],
+["M5a / M5b","LAM monoblastique / monocytaire","KMT2A-r (t(9;11)…), t(8;16) KAT6A::CREBBP, NPM1","LAM avec KMT2A-r, etc."],
+["M6","Érythroleucémie","TP53 biallélique, caryotype complexe","Leucémie érythroïde aiguë (OMS 2022) ; ICC : LAM avec TP53"],
+["M7","LAM mégacaryoblastique","t(1;22) RBM15::MRTFA (nourrisson), GATA1 (Down), CBFA2T3::GLIS2, inv(3)","Selon génétique ; ML-DS"],
+["L1 / L2","LAL (petite / grande taille)","Selon immunophénotype B ou T","LAL-B / LAL-T avec sous-type génétique"],
+["L3","LAL de type Burkitt","t(8;14), t(2;8), t(8;22) MYC","Lymphome / leucémie de Burkitt"]
+];
+
+const BILANS = [
+{t:"LAM au diagnostic",d:"Moelle sur héparine (cytogénétique) + EDTA (biologie moléculaire), biobanque ARN/ADN.",l:["K|Caryotype médullaire (≥20 mitoses)","F|FISH URGENTE PML/RARA si suspicion LAP ; si caryotype en échec : RUNX1T1/RUNX1, CBFB, KMT2A, MECOM, BCR/ABL1, 5q/7q/17p","A|Biologie moléculaire urgente : RT-PCR des fusions récurrentes (PML::RARA, RUNX1::RUNX1T1, CBFB::MYH11, BCR::ABL1) ; FLT3-ITD/TKD et NPM1 en 3-5 jours (ELN 2022)","X|Panel NGS myéloïde ELN 2022 : ASXL1, BCOR, CEBPA, DDX41, EZH2, FLT3, IDH1, IDH2, NPM1, RUNX1, SF3B1, SRSF2, STAG2, TP53, U2AF1, ZRSR2 (+ KIT, RAS, WT1, DNMT3A, TET2, PTPN11, GATA2…)","X|RT-qPCR quantitative du marqueur MRD (NPM1, CBF, PML::RARA)"]},
+{t:"LAL au diagnostic",d:"Moelle héparine + EDTA.",l:["K|Caryotype (ploïdie, t(9;22), t(4;11), t(1;19))","F|BCR/ABL1, KMT2A, ETV6/RUNX1 (cryptique), TCF3 ; CRLF2 et ABL-class si Ph-like ; centromériques si ploïdie douteuse","B|RT-PCR BCR::ABL1 major/minor (p190/p210) en urgence","X|MLPA IKZF1/CDKN2A/PAX5 ; RNA-seq ou panel de fusions ; TP53 si hypodiploïdie","X|Marqueurs MRD IG/TR (identification au diagnostic)","C|CMF (lignée, ETP, CRLF2, index ADN)"]},
+{t:"Hyperleucocytose myéloïde / suspicion de LMC",d:"Sang ou moelle.",l:["B|RT-PCR BCR::ABL1 major/minor/micro (transcrit)","K|Caryotype médullaire (Ph, variants, ACA)","F|BCR/ABL1 si caryotype normal ou échec","X|RT-qPCR BCR::ABL1 IS de référence au diagnostic","X|Si BCR::ABL1 négatif : NGS (CSF3R, SETBP1, ASXL1…)"]},
+{t:"Polyglobulie",d:"Sang EDTA.",l:["J|JAK2 V617F","X|JAK2 exon 12 si négatif et EPO basse","C|EPO sérique (basse dans la PV), ferritine, SpO2, carboxyhémoglobine","X|Si tout négatif et sujet jeune/familial : EPOR, VHL, EPAS1, EGLN1, hémoglobine hyperaffine (P50)"]},
+{t:"Thrombocytose",d:"Sang EDTA.",l:["C|Ferritine, CRP (thrombocytose réactionnelle ?)","J|JAK2 V617F","X|CALR exon 9 puis MPL W515 (ou NGS d'emblée)","B|BCR::ABL1 (exclure LMC)","X|Triple négatif : NGS (SF3B1, etc.)"]},
+{t:"Hyperéosinophilie (>1,5 G/L persistante)",d:"Sang + moelle.",l:["C|Causes réactionnelles d'abord : parasites (sérologie anguillulose avant corticoïdes), médicaments, allergie","F|4q12 FIP1L1/CHIC2/PDGFRA ; PDGFRB, FGFR1, JAK2 break-apart","K|Caryotype médullaire","X|RT-PCR FIP1L1::PDGFRA ; NGS myéloïde ; KIT D816V sensible ; clonalité TCR + CMF T"]},
+{t:"Cytopénies / suspicion de SMD",d:"Moelle héparine + EDTA.",l:["C|Éliminer d'abord : B12, folates, cuivre, alcool, médicaments, VIH, auto-immunité","K|Caryotype médullaire (IPSS-R)","F|Panel SMD si <20 mitoses","X|NGS myéloïde (IPSS-M, SF3B1, TP53 biallélique)","C|Clone HPN (CMF) si hypoplasie"]},
+{t:"Monocytose persistante (≥0,5 G/L)",d:"Sang + moelle.",l:["X|NGS (TET2, SRSF2, ASXL1 : clonalité)","K|Caryotype","B|BCR::ABL1","F|Si éosinophilie : 4q12, PDGFRB, FGFR1, JAK2"]},
+{t:"Lymphocytose B / LLC",d:"Sang EDTA.",l:["C|CMF (score de Matutes) ; MBL si <5 G/L","F|Panel LLC : 13q14, CEP12, ATM, TP53 (avant traitement)","X|Mutation TP53 + statut IGHV avant traitement","K|Caryotype stimulé CpG (complexe)","F|IGH/CCND1 si CD5+ atypique (exclure un manteau)"]},
+{t:"Myélome / plasmocytose",d:"Moelle (tri CD138).",l:["F|FISH sur plasmocytes triés : IGH BA → FGFR3, CCND1, MAF, MAFB ; TP53 ; 1q21 ; 1p32","X|Mutation TP53 (IMWG 2025)","K|Caryotype (optionnel)","X|MRD NGS/NGF sous traitement"]},
+{t:"Lymphome sur biopsie / liquide",d:"Tissu frais ou coupes FFPE.",l:["F|MYC, BCL2, BCL6 break-apart (LBDGC/HGBL) ; IGH/CCND1 (manteau) ; IGH/BCL2 (LF) ; MALT1 ; ALK","X|Clonalité B/T (EuroClonality) ; NGS selon entité (MYD88, BRAF, EZH2, TP53)"]}
+];
+
+const NONMAL = [
+["Carence en B12 / folates","Mégaloblastose qui mime un SMD, voire une LAM6 (dysérythropoïèse majeure).","Caryotype normal (cassures chromosomiques non clonales possibles) ; pas de mutation clonale.","Doser B12, folates, homocystéine / acide méthylmalonique AVANT de conclure à un SMD ; contrôler après supplémentation."],
+["Carence en cuivre (bariatrique, excès de zinc)","Anémie, neutropénie, vacuoles, sidéroblastes en couronne : mime un SMD.","Pas de clone ; SF3B1 non muté.","Cuivre sérique, céruloplasmine, zinc."],
+["Myélofibrose secondaire (non clonale)","Fibrose médullaire réactionnelle : métastases, auto-immunité (lupus, myélofibrose auto-immune), infections (tuberculose, VIH, leishmaniose), ostéodystrophie rénale, carence en vitamine D.","JAK2/CALR/MPL négatifs, caryotype normal, NGS sans clone.","À distinguer de la MFP (NMP maligne) et des fibroses des LT, mastocytoses, SMD-f."],
+["Polyglobulie secondaire","Hypoxie, tabac, tumeur sécrétant l'EPO, post-greffe rénale, testostérone, iSGLT2.","JAK2 V617F et exon 12 négatifs ; EPO normale ou haute.","Formes congénitales : EPOR (EPO basse), VHL, EPAS1, EGLN1, hémoglobine hyperaffine."],
+["Thrombocytose / hyperleucocytose réactionnelle","Carence martiale, inflammation, asplénie, infection, corticoïdes, G-CSF (réaction leucémoïde).","JAK2/CALR/MPL et BCR::ABL1 négatifs.","Ferritine, CRP ; contrôle à distance."],
+["Hyperéosinophilie réactionnelle","Parasitoses, allergie, médicaments (DRESS), insuffisance surrénale, cancers.","FISH 4q12 et caryotype normaux.","Variant lymphoïde d'HES : population T aberrante (CD3-CD4+) clonale = ni myéloïde ni réactionnel pur."],
+["Lymphocytose réactionnelle / MBL","Viroses (EBV, CMV), coqueluche ; MBL = clone B <5 G/L sans syndrome tumoral (précurseur de LLC).","Lymphocytose B polyclonale persistante du fumeur : i(3q)/+3 et multiples IGH::BCL2 polyclonaux possibles (piège).","CMF, clonalité."],
+["Dysplasie toxique ou médicamenteuse","Alcool, méthotrexate, mycophénolate (pseudo-Pelger), linézolide, valproate, chimiothérapie, arsenic, VIH.","Pas de clone.","Anamnèse médicamenteuse ; réévaluer après arrêt."],
+["Aplasie médullaire / HPN","Hypocellularité ; à distinguer du SMD hypoplasique.","Hématopoïèse clonale possible (PIGA, BCOR/BCORL1, CN-LOH 6p HLA = profil d'aplasie) ; -7 oriente vers un SMD.","CMF HPN (FLAER) ; caryotype ; test de cassures chromosomiques (MMC/DEB) si sujet jeune (Fanconi)."],
+["CHIP / CCUS / ICUS","Hématopoïèse clonale de signification indéterminée : mutation (VAF ≥2 %) sans critère de néoplasie.","DNMT3A, TET2, ASXL1 surtout ; JAK2 V617F à faible VAF.","CCUS = CHIP + cytopénie. Risque d'évolution (score CHRS) ; ne pas étiqueter SMD."],
+["Anomalies constitutionnelles et liées à l'âge","Trisomie 8 en mosaïque constitutionnelle, translocation équilibrée constitutionnelle, perte de l'Y liée à l'âge.","Une anomalie présente dans 100 % des mitoses doit faire évoquer une origine constitutionnelle.","Caryotype sanguin sur lymphocytes stimulés (PHA) ou fibroblastes."],
+["Insuffisances médullaires héréditaires","Fanconi, télomères courts (dyskératose congénitale), Shwachman-Diamond, déficit GATA2, Diamond-Blackfan.","Shwachman-Diamond : i(7)(q10) et del(20q) (EIF6) fréquents, souvent sans évolution maligne.","Test de cassures (MMC/DEB), longueur télomérique (flow-FISH), NGS germinal."],
+["MGUS","Précurseur du myélome ; non malin mais clonal.","FISH non systématique.","Surveillance selon le risque (Mayo)."]
+];
+
+const LAB = {
+probes:"PML/RARA DF · RARA BA · RUNX1T1/RUNX1 DF · CBFB BA · KMT2A BA · MECOM BA · NUP98 BA · BCR/ABL1 DF · 5q31/5q33 · 7q31/CEP7 · CEP8 · 20q12 · TP53/CEP17 · ETV6/RUNX1 ES · TCF3 BA · CRLF2 BA · ABL1, ABL2, PDGFRB, JAK2, CSF1R BA · CDKN2A · STIL/TAL1 · TLX3 · 4q12 FIP1L1/CHIC2/PDGFRA · FGFR1 BA · panel LLC (D13S319, CEP12, ATM, TP53) · IGH BA · IGH/CCND1 DF · CCND2 BA · IGH/BCL2 DF · BCL2 BA · BCL6 BA · MYC BA · IGH/MYC/CEP8 · MALT1 BA · ALK BA · DUSP22 · TCL1A BA · IGH/FGFR3, IGH/MAF, IGH/MAFB · 1q21 CKS1B / 1p32 CDKN2C · centromériques 3, 5, 9, 15"
+};
+
+const SRC = [
+["OMS 2022 (5e éd.), hémopathies myéloïdes","Khoury JD et al. Leukemia 2022;36:1703-1719"],
+["OMS 2022 (5e éd.), hémopathies lymphoïdes","Alaggio R et al. Leukemia 2022;36:1720-1748"],
+["ICC 2022 myéloïde / lymphoïde","Arber DA et al. Blood 2022;140:1200-1228 · Campo E et al. Blood 2022;140:1229-1253"],
+["ELN 2022 LAM","Döhner H et al. Blood 2022;140:1345-1377"],
+["ELN 2024 LAM (traitements non intensifs)","Döhner H et al. Blood 2024;144:2169-2173"],
+["ELN-DAVID MRD LAM 2025","Cloos J et al. Blood 2026;147:1147-1167"],
+["ELN LAP","Sanz MA et al. Blood 2019;133:1630-1643"],
+["ELN 2025 LMC","Apperley JF et al. Leukemia 2025"],
+["IMS/IMWG 2025 myélome haut risque","Avet-Loiseau H et al. 2025 (PMID 40489728)"],
+["iwCLL 2018","Hallek M et al. Blood 2018;131:2745-2760"],
+["IPSS-R / IPSS-M","Greenberg PL et al. Blood 2012 · Bernard E et al. NEJM Evid 2022"],
+["Autorisations FDA hémato 2024-2026","fda.gov, Oncology/Hematologic Malignancies Approval Notifications (consulté le 10/12/2026)"]
+];
+
+// Ligne courte par entité : [anomalie, gènes / transcrit, fréquence, examens (K caryo, F FISH, R RT-PCR, Q RT-qPCR MRD, P PCR, N NGS, S séquençage, C CMF), traitement ciblé court]
+const S = {
+"lam3":["t(15;17)(q24.1;q21.2)","PML::RARA (bcr1/2/3)","5-10 % LAM","F K R Q P","ATRA + ATO (urgence)"],
+"lam-t821":["t(8;21)(q22;q22.1)","RUNX1::RUNX1T1","5-10 % LAM","K F R Q N","GO + cytarabine HD"],
+"lam-inv16":["inv(16)(p13.1q22) / t(16;16)","CBFB::MYH11","5-8 % LAM","K F R Q N","GO + cytarabine HD"],
+"lam-npm1":["Caryotype normal","NPM1 muté","~30 % LAM","K P Q N","Ven-Aza ; inhibiteurs de ménine (R/R)"],
+"lam-cebpa":["Caryotype normal","CEBPA bZIP in-frame","5-10 % LAM","K S N","Chimio ; si germinal : donneur"],
+"lam-flt3":["Tout caryotype","FLT3-ITD / TKD","~30 % LAM","P N","Midostaurine, quizartinib, gilteritinib"],
+"lam-idh":["Tout caryotype","IDH1 R132 / IDH2 R140-R172","15-20 % LAM","N P","Ivosidenib, olutasidenib, enasidenib"],
+"lam-kmt2a":["t(9;11), t(6;11), t(10;11), t(11;19)…","KMT2A::partenaire","~5 % LAM","K F R N","Revumenib (R/R) ; allogreffe"],
+"lam-t69":["t(6;9)(p22.3;q34.1)","DEK::NUP214","~1 % LAM","K F R","Allogreffe ; anti-FLT3 si ITD"],
+"lam-mecom":["inv(3)(q21.3q26.2) / t(3;3)","GATA2;MECOM","1-2 % LAM","K F","Allogreffe"],
+"lam-bcrabl":["t(9;22)(q34.1;q11.2)","BCR::ABL1","~1 % LAM","K F R Q","ITK + chimio"],
+"lam-rare":["t(5;11) cryptique, t(8;16), t(1;22)…","NUP98::NSD1, KAT6A::CREBBP, RBM15::MRTFA","Rare (pédiatrie)","K F R N","Allogreffe ; ménine (essais)"],
+"lam-mr":["Complexe, -5/5q-, -7/7q-, 17p…","ASXL1, SRSF2, SF3B1, U2AF1…","~30 % LAM","K F N","CPX-351 ; Ven-Aza ; allogreffe"],
+"lam-tp53":["Complexe / monosomal","TP53 (VAF ≥10 %)","5-10 % LAM","K F N","Essais ; pronostic très sombre"],
+"lam-down":["+21 constitutionnelle","GATA1s","Enfant Down","K N","Chimio allégée"],
+"germline":["Souvent normal","DDX41, RUNX1, CEBPA, GATA2…","5-10 %","N S","Dépister le donneur familial"],
+"bpdcn":["Complexe ; 9p-, 12p-","MYB-r, TET2","Rare","K F N C","Tagraxofusp, pivekimab"],
+"smd-5q":["del(5q) isolée","RPS14, CSNK1A1","~10 % SMD","K F N","Lénalidomide"],
+"smd-sf3b1":["Souvent normal","SF3B1 (VAF ≥5-10 %)","~20 % SMD","K N","Luspatercept"],
+"smd-tp53":["Complexe (>90 %)","TP53 biallélique","5-10 % SMD","K F N","HMA, essais"],
+"smd":["-7, +8, del(20q), -Y, complexe…","Panel myéloïde (IPSS-M)","—","K F N","ASE, luspatercept, azacitidine"],
+"lmc":["t(9;22)(q34.1;q11.2) Ph","BCR::ABL1 p210 (e13a2/e14a2)","~95 % LMC","K F R Q S","ITK (imatinib → asciminib)"],
+"pv":["Pas spécifique","JAK2 V617F / exon 12","~97 % / 3 %","P N","Saignées, ropeginterféron, ruxolitinib"],
+"te":["Pas spécifique","JAK2 / CALR / MPL","55 / 25 / 5 %","P N R","Aspirine, hydroxyurée"],
+"mfp":["+8, -7, i(17q)… (pronostic)","JAK2 / CALR / MPL + HMR","60 / 25 / 7 %","K P N","Anti-JAK ; allogreffe"],
+"mastocytose":["Pas spécifique","KIT D816V","~90 %","P N","Avapritinib, midostaurine"],
+"eos-tk":["del(4)(q12) cryptique, 5q32, 8p11, 9p24","FIP1L1::PDGFRA, PDGFRB, FGFR1, PCM1::JAK2","Rare","F K R N","Imatinib ; pémigatinib (FGFR1)"],
+"lmmc":["+8, -7, -Y (~30 %)","TET2, SRSF2, ASXL1","—","K N R","HMA ; allogreffe"],
+"cnl":["Souvent normal","CSF3R T618I, SETBP1","Rare","K N R","Ruxolitinib (CSF3R)"],
+"lmmj":["Monosomie 7","PTPN11, RAS, NF1, CBL","Enfant","K F N","Allogreffe ; azacitidine"],
+"lal-ph":["t(9;22)(q34.1;q11.2)","BCR::ABL1 p190 > p210","25 % adulte","K F R Q N","ITK + blinatumomab"],
+"lal-phlike":["Normal / variable","CRLF2, ABL-class, JAK2","15-25 % AJA","F N C","ITK (classe ABL)"],
+"lal-etv6":["t(12;21) CRYPTIQUE","ETV6::RUNX1","~25 % enfant","F R","Risque standard"],
+"lal-hyper":["51-65 chr (+4, +10, +17, +21)","—","~25-30 % enfant","K F C","Risque standard"],
+"lal-hypo":["<44 chr","TP53 (souvent germinal)","1-2 %","K N","Haut risque"],
+"lal-kmt2a":["t(4;11)(q21.3;q23.3)","KMT2A::AFF1","~75 % nourrisson","K F R","Blinatumomab, revumenib"],
+"lal-tcf3":["t(1;19)(q23.3;p13.3)","TCF3::PBX1 (TCF3::HLF)","~5 %","K F R","Protocole intensifié"],
+"lal-iamp21":["chr 21 anormal","RUNX1 ≥5 copies","~2 % enfant","F","Haut risque"],
+"lal-autres":["Souvent normal","DUX4, ZNF384, MEF2D, PAX5…","~20 %","F N","Selon MRD"],
+"lal-t":["Translocations TR, del(1p33), del(9p)","TAL1, TLX1/3, NOTCH1, CDKN2A","T-ALL","K F R N","Nélarabine ; ITK si NUP214::ABL1"],
+"lamp":["t(9;22), 11q23, ZNF384, BCL11B","BCR::ABL1, KMT2A…","Rare","K F R N","Type LAL ± ITK"],
+"llc":["del(13q), +12, del(11q), del(17p)","TP53, IGHV, ATM","55 / 15 / 15 / 7 %","F K S N","BTKi, vénétoclax"],
+"lcm":["t(11;14)(q13.3;q32.33)","IGH::CCND1","~95 % LCM","F K N","BTKi ; CAR-T"],
+"lf":["t(14;18)(q32;q21)","IGH::BCL2","~85 % LF","F K N","Anti-CD20 ; tazemetostat (EZH2)"],
+"lbdgc":["MYC + BCL2 (± BCL6)","MYC, BCL2, BCL6","~5-10 % LBDGC","F","Pola-R-CHP ; CAR-T"],
+"burkitt":["t(8;14) / t(2;8) / t(8;22)","MYC::IGH / IGK / IGL","~100 %","F K","Chimio intensive courte"],
+"lzm":["t(11;18), t(14;18), t(1;14), +3, +18","BIRC3::MALT1, IGH::MALT1","~30 % MALT gastrique","F K","Éradication H. pylori ; rituximab"],
+"waldenstrom":["del(6q)","MYD88 L265P, CXCR4","~90 %","P N","BTKi"],
+"tricho":["—","BRAF V600E","~100 %","P N C","Cladribine ; vémurafénib"],
+"myelome":["t(4;14), t(11;14), t(14;16), del(17p), 1q+, del(1p)","FGFR3/NSD2, CCND1, MAF, TP53","15 / 20 / 4 / 10 / 40 %","F N","Anti-CD38, bispécifiques, CAR-T"],
+"alcl":["t(2;5)(p23.2;q35.1)","NPM1::ALK","~80 % ALK+","F K R","Brentuximab ; crizotinib"],
+"lymphT":["inv(14)/t(14;14) ; +3, +5","TCL1A ; TET2, RHOA, IDH2","—","K F N","Alemtuzumab ; CHOP"],
+"histio":["—","BRAF V600E, MAP2K1","~50 %","P N","Vémurafénib, cobimétinib"]
+};
+
+</script>
+<script>
+{
+const CODE={K:["bK","Caryotype"],F:["bF","FISH"],A:["bF","Biol. mol."],J:["bF","Biol. mol."],B:["bF","Biol. mol."],X:["bF","Biol. mol."],C:["bC","CMF / bio"]};
+const RISK={fav:"Favorable",int:"Intermédiaire",adv:"Défavorable",var:"Variable"};
+const CATS=["Tous","LAM","SMD","NMP","SMD/NMP","LAL","Lymphoïde B","Plasmocytes","Lymphoïde T"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/::/g," ").replace(/[-_/]/g," ");
+const iscn=s=>esc(s).replace(/((?:t|inv|del|der|dic|ins|i|idic|add|dup|rob)\([^)]*\)(?:\([^)]*\))?)/g,'<span class="iscn">$1</span>');
+const item=(s,card)=>{const i=s.indexOf("|");const k=i>0?s.slice(0,i):"X";const t=i>0?s.slice(i+1):s;if(t.trim()==="—")return `<li style="color:var(--mute)">Non contributif</li>`;const c=CODE[k]||CODE.X;if(card&&k!=="C")return `<li>${iscn(t)}</li>`;return `<li><span class="b ${c[0]}">${c[1]}</span>${iscn(t)}</li>`};
+const atl=e=>e.atlas.startsWith("q:")?"https://duckduckgo.com/?q="+encodeURIComponent("site:atlasgeneticsoncology.org "+e.atlas.slice(2)):e.atlas;
+const atlLabel=e=>e.atlas.startsWith("q:")?"Chercher dans l'Atlas ↗":"Fiche Atlas ↗";
+const hay=E.map(e=>norm([e.name,e.alias,e.fab,e.who,e.icc,e.kary.join(" "),e.fish.join(" "),e.pcr.join(" "),e.ngs.join(" "),e.tx.join(" ")].join(" ")));
+let cat="Tous",cur=E[0].id,q="";
+const main=document.getElementById("main"),qi=document.getElementById("q"),toast=document.getElementById("toast");
+function say(m){toast.textContent=m;toast.classList.add("show");clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove("show"),1600)}
+try{const s=localStorage.getItem("hg-cat");if(s&&CATS.includes(s))cat=s}catch(e){}
+function filtered(){const w=norm(q).split(/\s+/).filter(Boolean);return E.filter((e,i)=>(cat==="Tous"||e.cat===cat)&&w.every(t=>hay[i].includes(t)))}
+const TEST={K:"Caryo",F:"FISH",R:"RT-PCR",Q:"qPCR MRD",P:"PCR",N:"NGS",S:"Séq.",C:"CMF"};
+const open_=new Set();
+function detail(e){const col=(t,a)=>`<div class="box"><h4>${t}</h4><ul>${a.map(x=>item(x,1)).join("")}</ul></div>`;
+return `<div class="det-in"><div class="cls"><div><b>FAB</b>${iscn(e.fab)}</div><div><b>OMS 2022</b>${iscn(e.who)}</div><div><b>ICC 2022</b>${iscn(e.icc)}</div></div>
+<div class="risk"><b>Risque : </b>${iscn(e.riskTxt)}</div>
+<div class="req">${col("Caryotype",e.kary)}${col("FISH",e.fish)}${col("RT-PCR / PCR",e.pcr)}${col("NGS et autres",e.ngs)}</div>
+<div class="two"><div class="mrd"><b>MRD : </b>${iscn(e.mrd)}</div><div class="box"><h4>Traitement</h4><ul>${e.tx.map(t=>"<li>"+iscn(t)+"</li>").join("")}</ul></div></div>
+${e.notes&&e.notes!=="—"?`<div class="note"><b>À retenir : </b>${iscn(e.notes)}</div>`:""}</div>`}
+function row(e){const r=S[e.id]||["","","","",""];const o=open_.has(e.id);
+return `<tr class="r${o?" o":""}" data-id="${e.id}" id="${e.id}" tabindex="0" aria-expanded="${o}"><td data-l="Hémopathie"><span class="chev" aria-hidden="true">▸</span>${esc(e.name)}</td><td data-l="Anomalie">${iscn(r[0])}</td><td data-l="Gènes / transcrit"><b>${esc(r[1])}</b></td><td data-l="Fréquence" class="nw">${esc(r[2])}</td><td data-l="Pronostic" class="pr p-${e.risk}">${RISK[e.risk]}</td><td data-l="Examens" class="ex">${"KFRQPSNC".split("").filter(c=>r[3].split(" ").includes(c)).map(c=>`<span class="t">${TEST[c]||c}</span>`).join("")}</td><td data-l="Traitement ciblé">${esc(r[4])}</td></tr>${o?`<tr class="det"><td colspan="7">${detail(e)}</td></tr>`:""}`}
+function txt(e){const s=a=>a.map(x=>"  - "+x.replace(/^([A-Z])\|/,"")).join("\n");return `${e.name}\nOMS 2022 : ${e.who}\nICC 2022 : ${e.icc}\nRisque : ${e.riskTxt}\n\nCaryotype :\n${s(e.kary)}\nFISH :\n${s(e.fish)}\nRT-PCR / PCR :\n${s(e.pcr)}\nNGS et autres :\n${s(e.ngs)}\n\nMRD : ${e.mrd}\nTraitements :\n${e.tx.map(t=>"  - "+t).join("\n")}`}
+const CATN={"LAM":"Leucémies aiguës myéloïdes","SMD":"Syndromes myélodysplasiques","NMP":"Néoplasies myéloprolifératives","SMD/NMP":"Chevauchement SMD/NMP","LAL":"Leucémies aiguës lymphoblastiques","Lymphoïde B":"LLC et lymphomes B","Plasmocytes":"Myélome et plasmocytes","Lymphoïde T":"Lymphomes T et histiocytoses"};
+function vEnt(){const f=filtered();let body="";for(const c of CATS.slice(1)){const g=f.filter(e=>e.cat===c);if(!g.length)continue;body+=`<tr class="band-h"><th colspan="7">${esc(CATN[c]||c)}</th></tr>${g.map(row).join("")}`}
+main.innerHTML=`<div class="chips" id="chips">${CATS.map(c=>`<button type="button" class="${c===cat?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}<span class="hint">Cliquer une ligne pour le détail</span></div>${f.length?`<div class="scroll"><table class="xl stack" id="xl"><thead><tr><th>Hémopathie</th><th>Anomalie</th><th>Gènes / transcrit</th><th>Fréq.</th><th>Pronostic</th><th>Examens</th><th>Traitement ciblé</th></tr></thead><tbody>${body}</tbody></table></div>`:`<div class="empty">Aucune entité ne correspond. Essayez un gène (NPM1), une anomalie (t(9;22)) ou un sigle (LMC).</div>`}`;
+document.getElementById("chips").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;cat=b.dataset.c;try{localStorage.setItem("hg-cat",cat)}catch(x){}vEnt()};
+const xl=document.getElementById("xl");if(!xl)return;
+const tog=tr=>{const id=tr.dataset.id;open_.has(id)?open_.delete(id):open_.add(id);vEnt();const n=document.getElementById(id);if(n)n.focus({preventScroll:true})};
+xl.onclick=ev=>{if(ev.target.closest("a"))return;const tr=ev.target.closest("tr.r");if(tr)tog(tr)};
+xl.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){const tr=ev.target.closest("tr.r");if(tr){ev.preventDefault();tog(tr)}}}}
+function vBil(){main.innerHTML=`<section class="sec"><h2>Bilans types : quoi demander selon la situation</h2><div class="grid3">${BILANS.map(b=>`<div class="box"><h3>${esc(b.t)}</h3><p>${esc(b.d)}</p><ul>${b.l.map(item).join("")}</ul></div>`).join("")}</div><h3 style="margin-top:28px">Sondes FISH utiles</h3><p class="probes">${LAB.probes.split(" · ").map(p=>`<span class="b bF">${esc(p)}</span>`).join(" ")}</p><p style="color:var(--mute);font-size:14px">DF double fusion · BA break-apart · ES extra-signal.</p></section>`}
+function vFab(){main.innerHTML=`<section class="sec"><h2>FAB → génétique → OMS 2022</h2><p>La FAB est morphologique et n'est plus une classification diagnostique, mais les cliniciens l'utilisent encore (« une LAM3 », « une M4Eo »). Ce tableau traduit le sigle en anomalies à rechercher.</p><div class="scroll"><table class="stack"><thead><tr><th>FAB</th><th>Description</th><th>Génétique typique</th><th>Équivalent OMS 2022 / ICC</th></tr></thead><tbody>${FAB.map(r=>`<tr><td data-l="FAB">${esc(r[0])}</td><td data-l="Description">${esc(r[1])}</td><td data-l="Génétique">${iscn(r[2])}</td><td data-l="OMS / ICC">${esc(r[3])}</td></tr>`).join("")}</tbody></table></div></section>`}
+function vNon(){main.innerHTML=`<section class="sec"><h2>Pas une hémopathie maligne : diagnostics différentiels</h2><p>Situations qui miment une hémopathie, ou états clonaux qui n'en sont pas encore. La myélofibrose primitive, elle, est une NMP maligne : seules les fibroses secondaires figurent ici.</p><div class="scroll"><table class="stack"><thead><tr><th>Situation</th><th>Ce qui trompe</th><th>Génétique attendue</th><th>Comment trancher</th></tr></thead><tbody>${NONMAL.map(r=>`<tr><td data-l="Situation">${esc(r[0])}</td><td data-l="Ce qui trompe">${esc(r[1])}</td><td data-l="Génétique">${iscn(r[2])}</td><td data-l="Trancher">${esc(r[3])}</td></tr>`).join("")}</tbody></table></div></section>`}
+function vSrc(){main.innerHTML=`<section class="sec"><h2>Sources et date de vérification</h2><p>Contenu vérifié le 10 décembre 2026. En cas de divergence avec un protocole national ou de service, le protocole local prime.</p><div class="scroll"><table class="stack"><thead><tr><th>Référence</th><th>Publication</th></tr></thead><tbody>${SRC.map(r=>`<tr><td data-l="Référence">${esc(r[0])}</td><td data-l="Publication">${esc(r[1])}</td></tr>`).join("")}</tbody></table></div><p style="margin-top:14px"><a href="https://atlasgeneticsoncology.org/haematological-explorer/" target="_blank" rel="noopener">Atlas of Genetics and Cytogenetics in Oncology and Haematology ↗</a></p></section>`}
+const VIEWS={bilans:vBil,fab:vFab,"non-malin":vNon,sources:vSrc};
+window.addEventListener("hashchange",route);
+function route(){const h=location.hash.slice(1);let v="entites";if(VIEWS[h])v=h;else if(E.some(e=>e.id===h)){open_.add(h);const e=E.find(x=>x.id===h);if(cat!=="Tous"&&e.cat!==cat)cat="Tous"}
+document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
+if(v==="entites"){vEnt();if(E.some(e=>e.id===h)){const n=document.getElementById(h);if(n)n.scrollIntoView({block:"start"})}}else VIEWS[v]()}
+qi.addEventListener("input",()=>{q=qi.value;const h=location.hash.slice(1);if(VIEWS[h]){history.replaceState(null,"","#entites")}const f=filtered();open_.clear();if(q.trim()&&f.length<=2)f.forEach(e=>open_.add(e.id));route()});
+document.addEventListener("keydown",ev=>{if(ev.key==="/"&&document.activeElement!==qi){ev.preventDefault();qi.focus()}});
+const thb=document.getElementById("theme"),root=document.documentElement;
+const isDark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const thLabel=()=>{thb.textContent=isDark()?"☀ Clair":"☾ Sombre"};
+try{const t=localStorage.getItem("hg-theme");if(t==="dark"||t==="light")root.dataset.theme=t}catch(e){}
+thLabel();
+thb.onclick=()=>{const t=isDark()?"light":"dark";root.dataset.theme=t;try{localStorage.setItem("hg-theme",t)}catch(e){}thLabel()};
+route();
+}
+</script>
+</body>
+</html>
